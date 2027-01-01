@@ -7,6 +7,7 @@ import { icon } from '../icons.js'
 import { foot } from '../nav.js'
 import { ratingRow } from '../rating.js'
 import { helperSheet } from './helper-sheet.js'
+import { scaleSheet } from './scale-sheet.js'
 
 /** @typedef {import('../../core/model.js').Scale} Scale */
 
@@ -148,12 +149,18 @@ export function entryScreen(app, { date = app.today(), id = '' }) {
 
   function drawActions() {
     actions.replaceChildren(...compact(
-      note.hidden && el('div', { class: 'row' },
+      el('div', { class: 'row' },
+        note.hidden
+          ? el('button', { type: 'button', class: 'chip', onclick: () => {
+            note.hidden = false
+            drawActions()
+            area.focus()
+          } }, '+ Notiz')
+          : el('span'),
         el('button', { type: 'button', class: 'chip', onclick: () => {
-          note.hidden = false
-          drawActions()
-          area.focus()
-        } }, '+ Notiz')),
+          flushNote()
+          scaleSheet(app, { step: { label, group }, done: draw })
+        } }, '+ Eigene Skala')),
       el('button', { type: 'button', class: 'button ghost', onclick: once(() => change({ count: 0 })) }, 'Kein Zwang an diesem Tag'),
       entry() !== null && el('button', { type: 'button', class: 'link', onclick: once(async () => {
         clearTimeout(noteTimer)

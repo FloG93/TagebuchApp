@@ -12,6 +12,7 @@ import { dayScreen } from './screens/day.js'
 import { entryScreen } from './screens/entry.js'
 import { compulsionFormScreen } from './screens/compulsion-form.js'
 import { compulsionsScreen } from './screens/compulsions.js'
+import { settingsScreen } from './screens/settings.js'
 import { confirmSheet } from './screens/confirm-sheet.js'
 
 /** @typedef {import('./router.js').ScreenName} ScreenName */
@@ -42,6 +43,7 @@ const SCREENS = {
   calendar: calendarScreen,
   day: dayScreen,
   entry: entryScreen,
+  settings: settingsScreen,
 }
 
 /** So lange zählen nach einem Seitenwechsel keine Tipps auf die neue Seite. */

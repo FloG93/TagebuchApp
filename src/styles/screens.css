@@ -92,3 +92,15 @@
 @container (max-width: 18rem) {
   .rating-values { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.item-text { display: flex; flex-direction: column; min-width: 8rem; flex: 1; }
+.item-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; }
+.menu { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 3.5rem; padding: 0.75rem 1.1rem; border: 0; border-radius: var(--radius); background: var(--card); text-align: left; font-weight: 700; }
+.step-list { margin: 0; padding-left: 2.2rem; }
+.step-list li { padding: 0.25rem 0; }
+.choice { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; min-height: max(3.5rem, 44px); padding: 0.75rem 1rem; border: 2px solid #ded8ca; border-radius: 1rem; background: var(--card); text-align: left; }
+.choice[aria-checked='true'] { border-color: var(--button); background: #e8f6f2; }
+.choice small { color: var(--muted); }
+.choice strong { display: inline-flex; align-items: center; gap: 0.35rem; }

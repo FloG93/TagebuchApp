@@ -316,8 +316,8 @@ Routen: `#/zwaenge`, `#/zwaenge/neu`, `#/zwaenge/:id`, `#/zwaenge/:id/bearbeiten
 
 **Dateien:** `src/ui/screens/scale-sheet.js`, `src/ui/screens/settings.js` (Bereiche `skalen`, `hilfen`, `archiv`, `schritte`), `tests/ui/scales.mjs`
 
-- [ ] **Schritt 1: Ablauf-Test schreiben:** Eigene Skala „Innere Ruhe“ (10 = gut) aus dem Eintrag heraus anlegen: erscheint sofort und behält die schon gesetzten Werte des Eintrags. Ohne gewählte Bedeutung kein Anlegen („Bitte wähle, was eine 10 bedeutet.“). Vorschlag „Anspannung“ antippen: angelegt, verschwindet aus den Vorschlägen. Skala mit Werten ausschalten: fehlt im Eintrag, Werte bleiben erhalten. Löschen nennt die Zahl betroffener Einträge und ist rückgängig zu machen. Eingebaute haben keinen Löschknopf. Hilfe aus dem Eintrag anlegen: ist sofort ausgewählt. „Letzte Schritte“ zeigt die Liste und nimmt immer den neuesten zurück. Archivierten Zwang wiederherstellen.
-- [ ] **Schritt 2:** Umsetzen nach Bild 5, grün, Commit „Ergänze eigene Skalen und Hilfen“.
+- [x] **Schritt 1: Ablauf-Test schreiben:** Eigene Skala „Innere Ruhe“ (10 = gut) aus dem Eintrag heraus anlegen: erscheint sofort und behält die schon gesetzten Werte des Eintrags. Ohne gewählte Bedeutung kein Anlegen („Bitte wähle, was eine 10 bedeutet.“). Vorschlag „Anspannung“ antippen: angelegt, verschwindet aus den Vorschlägen. Skala mit Werten ausschalten: fehlt im Eintrag, Werte bleiben erhalten. Löschen nennt die Zahl betroffener Einträge und ist rückgängig zu machen. Eingebaute haben keinen Löschknopf. Hilfe aus dem Eintrag anlegen: ist sofort ausgewählt. „Letzte Schritte“ zeigt die Liste und nimmt immer den neuesten zurück. Archivierten Zwang wiederherstellen.
+- [x] **Schritt 2:** Umsetzen nach Bild 5, grün, Commit „Ergänze eigene Skalen und Hilfen“.
 
 ---
 
