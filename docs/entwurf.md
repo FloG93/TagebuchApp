@@ -1,6 +1,6 @@
-# Mosaik – Entwurf
+# Tagebuch – Entwurf
 
-Stand: 1. Januar 2027 · Status: **freigegeben am 1. Januar 2027** · „Mosaik“ ist ein Arbeitstitel.
+Stand: 1. Januar 2027 · Status: **freigegeben am 1. Januar 2027** · App-Name: **Tagebuch**
 Bilder dazu: `entwuerfe.html` (8 Bildschirme, erfundene Daten).
 
 ## 1. Worum es geht
@@ -203,7 +203,7 @@ bricht die Skala in zwei Reihen um.
 - **Signaturschlüssel:** einmal vom Besitzer erzeugt, in den GitHub-Secrets und
   zusätzlich in seinem Passwortmanager. Geht er verloren, ist kein Update über die
   installierte App mehr möglich. Nie ins Repository.
-- **Paketname** vor der ersten Installation endgültig festlegen; Vorschlag `io.github.flog93.mosaik`.
+- **Paketname** `io.github.flog93.tagebuch`, nach der ersten Installation unveränderlich.
   `versionCode` steigt mit jedem Release.
 - **Google-Entwicklerprüfung:** Google weitet sie 2027 weltweit auf Apps außerhalb des
   Play Stores aus. Das kostenlose Konto „limited distribution“ verlangt keinen Ausweis und

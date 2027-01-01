@@ -1,7 +1,7 @@
 # TagebuchApp
 
 Android-App, mit der eine Person ihre Zwänge für sich selbst festhält und
-auswertet. Die Einträge bleiben auf dem Handy. Arbeitstitel der App: „Mosaik“.
+auswertet. Die Einträge bleiben auf dem Handy. Auf dem Handy heißt die App „Tagebuch“.
 
 **Stand:** geplant, noch nicht gebaut.
 

@@ -1,4 +1,4 @@
-# Mosaik – Bauplan
+# Tagebuch – Bauplan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -17,7 +17,7 @@
 - Repository `FloG93/TagebuchApp`, gearbeitet wird auf `main`. Es muss **privat** sein. Vor Aufgabe 1 prüfen: `gh api repos/FloG93/TagebuchApp --jq .private` ergibt `true`. Sonst anhalten und den Besitzer bitten, es umzustellen (Settings → General → Danger Zone → Change visibility). Keine echten Patientendaten, keine Namen, auch nicht in Tests, Commits oder Bildern.
 - Versionen exakt, ohne `^`: `@capacitor/core|android|cli` 9.2.1, `filesystem` 9.0.0, `share` 9.0.3, `app` 9.0.3, `local-notifications` 9.0.1, `privacy-screen` 3.0.1, `@aparajita/capacitor-biometric-auth` 11.0.0, `jspdf` 4.2.1, `vite` 8.4.6, `typescript` 5.9.3. Keine weiteren Pakete.
 - Node ≥ 24, JDK 21, minSdk 26, compile/targetSdk 37.
-- Paketname `io.github.flog93.mosaik`, App-Name `Mosaik`. Beides vor Aufgabe 4 vom Besitzer bestätigen lassen; danach unveränderlich.
+- Paketname `io.github.flog93.tagebuch`, App-Name `Tagebuch`. Der Name ist vom Besitzer festgelegt; der Paketname lässt sich nach der ersten Installation nicht mehr ändern.
 - Kommentare, Doku und Commit-Betreff deutsch (Imperativ), Bezeichner englisch. Alle Texte in der App deutsch, per Du.
 - `strict`-Typprüfung mit `checkJs`. Vor jedem Commit `npm run check`.
 - Kalendertage sind Text `YYYY-MM-DD` in Ortszeit. „Heute“ nie über `toISOString()`. Rechnen mit Tagen über `Date.UTC(j, m, t)`, das ist frei von Sommerzeit-Sprüngen.
@@ -25,12 +25,12 @@
 - **Nie einbauen:** Serien, Punkte, Abzeichen, „vollständig“-Prozente, rote Lücken, Nachfragen zu leeren Tagen, Beschwichtigungen, Wirkungsbehauptungen.
 - Jeder Knopf, der speichert, löscht oder teilt, läuft über `once()`. Tippziele mindestens 44 px, Hauptknöpfe 60 px hoch.
 
-**Vorlagen** aus dem öffentlichen Repository `FloG93/Privat-Projekte`, Stand `26ebe9a`, Ordner `rechnung/`. Nach dem Kopieren gehören die Dateien Mosaik und dürfen angepasst werden:
+**Vorlagen** aus dem öffentlichen Repository `FloG93/Privat-Projekte`, Stand `26ebe9a`, Ordner `rechnung/`. Nach dem Kopieren gehören die Dateien zu dieser App und dürfen angepasst werden:
 
 | Vorlage | Ziel | Anpassen |
 |---|---|---|
 | `js/ui/dom.js` | `src/ui/dom.js` | `jsPdf()` und `haptic()` entfernen |
-| `js/crypto.js` | `src/core/crypto.js` | Format `mosaik-sicherung`, siehe Aufgabe 11 |
+| `js/crypto.js` | `src/core/crypto.js` | Format `tagebuch-sicherung`, siehe Aufgabe 11 |
 | `js/ui/icons.js` | `src/ui/icons.js` | nur benötigte Icons |
 | `vendor/fonts/` (Noto Sans, Hanken Grotesk, Lizenzen) | `src/fonts/` | Space Grotesk weglassen |
 
@@ -192,7 +192,7 @@ createSession(store: Store): Session
  *   onChange(cb): () => void, onSaveError(cb): () => void } */
 ```
 
-Dateien `mosaik-a.json` (ungerade Revision) und `mosaik-b.json` (gerade). Hülle: `{ format: 'mosaik-daten', revision, checksum, state }`, wobei `state` der **JSON-Text** ist und `checksum` dessen SHA-256.
+Dateien `tagebuch-a.json` (ungerade Revision) und `tagebuch-b.json` (gerade). Hülle: `{ format: 'tagebuch-daten', revision, checksum, state }`, wobei `state` der **JSON-Text** ist und `checksum` dessen SHA-256.
 
 - [ ] **Schritt 1: Tests schreiben**, mit einem `FileStore` im Arbeitsspeicher, der Fehler und halbe Schreibvorgänge nachstellen kann:
 
@@ -201,7 +201,7 @@ Dateien `mosaik-a.json` (ungerade Revision) und `mosaik-b.json` (gerade). Hülle
 | zweimal speichern, neu öffnen | neuester Stand, `status 'ok'` |
 | neueste Datei abgeschnitten | vorheriger Stand, `status 'ok'` |
 | beide Dateien kaputt | `status 'corrupt'`; `save()` wirft, Dateien unverändert |
-| danach `recover(state)` | kaputte Texte liegen in `mosaik-defekt-a.json`/`-b.json`, `save()` geht wieder |
+| danach `recover(state)` | kaputte Texte liegen in `tagebuch-defekt-a.json`/`-b.json`, `save()` geht wieder |
 | gültige Hülle mit `version: 2` | `status 'newer'`, `save()` wirft |
 | 50 `save()` ohne Warten | höchstens 3 Schreibvorgänge, letzter Stand gewinnt, alle Versprechen erfüllt |
 | ein Schreibfehler | dieses `save()` scheitert, das nächste schreibt **dieselbe** Datei erneut, die andere bleibt heil |
@@ -236,18 +236,18 @@ Dateien `mosaik-a.json` (ungerade Revision) und `mosaik-b.json` (gerade). Hülle
 export const platform   // aus index.js: native.js, wenn Capacitor.isNativePlatform(), sonst web.js
 ```
 
-- [ ] **Schritt 1:** `web.js` für Entwicklung und Tests: `files` in `localStorage` mit Präfix `mosaik.`, Teilen als Download, Sperre und Erinnerung als steuerbare Attrappe. Test: Lesen einer fehlenden Datei ergibt `null`.
+- [ ] **Schritt 1:** `web.js` für Entwicklung und Tests: `files` in `localStorage` mit Präfix `tagebuch.`, Teilen als Download, Sperre und Erinnerung als steuerbare Attrappe. Test: Lesen einer fehlenden Datei ergibt `null`.
 - [ ] **Schritt 2:** `native.js`:
   - `files`: Filesystem, `Directory.Data`, UTF-8. Nur „Datei fehlt“ ergibt `null`, jeder andere Lesefehler wird geworfen. Sonst gälte ein Lesefehler als leere App.
   - `shareFile`: nach `Directory.Cache`, Unterordner `export/`, dann `getUri` und `Share.share({ files: [uri] })`. Abbruch durch die Nutzerin ist `'cancelled'`, kein Fehler. `cleanExports` leert `export/`.
-  - Sperre: `BiometricAuth.checkBiometry().deviceIsSecure` bzw. `authenticate({ reason: 'Mosaik entsperren', allowDeviceCredential: true })`.
+  - Sperre: `BiometricAuth.checkBiometry().deviceIsSecure` bzw. `authenticate({ reason: 'Tagebuch entsperren', allowDeviceCredential: true })`.
   - Vorschau: `PrivacyScreen.enable({ android: { preventScreenshots: false, dimBackground: false, privacyModeOnActivityHidden: 'splash' } })`. Zeigt das Testhandy die Inhalte trotzdem in der App-Übersicht, `preventScreenshots: true` setzen.
-  - Erinnerung: eine Benachrichtigung mit `id: 1`, Titel „Mosaik“, Text „Magst du kurz vorbeischauen?“, `schedule: { on: { hour, minute } }`, **`isExactNotification: false`** (Voreinstellung ist `true` und würde eine Sonderberechtigung verlangen).
+  - Erinnerung: eine Benachrichtigung mit `id: 1`, Titel „Tagebuch“, Text „Magst du kurz vorbeischauen?“, `schedule: { on: { hour, minute } }`, **`isExactNotification: false`** (Voreinstellung ist `true` und würde eine Sonderberechtigung verlangen).
 - [ ] **Schritt 3:** `npx cap add android`, `capacitor.config.json` mit `webDir: "dist"`. `MainActivity` mit `EdgeToEdge.enable(this)` so lassen. Capacitor 9 setzt **keine** `--safe-area-inset-*`-Variablen mehr, im CSS gilt `env(safe-area-inset-*)`. Symbole der Statusleiste dunkel auf hellem Grund.
 - [ ] **Schritt 4:** Manifest: `xmlns:tools` ergänzen, `android:allowBackup="false"`, `android:dataExtractionRules="@xml/data_extraction_rules"` (schließt für `cloud-backup` und `device-transfer` die Bereiche `root`, `file`, `database`, `sharedpref`, `external` mit `path="."` aus), `INTERNET` und `SCHEDULE_EXACT_ALARM` mit `tools:node="remove"`.
-- [ ] **Schritt 5:** `android/app/build.gradle`: `versionName` aus `package.json`, `versionCode` = Haupt × 10000 + Neben × 100 + Korrektur. Signatur aus `MOSAIK_KEYSTORE` (Pfad) und `MOSAIK_KEYSTORE_PASSWORD`, Alias `mosaik`. Fehlen sie, entsteht eine unsignierte APK statt eines Abbruchs.
-- [ ] **Schritt 6:** `keystore.yml`, nur von Hand startbar. Erzeugt mit dem Secret `MOSAIK_KEYSTORE_PASSWORD` einen Schlüssel (`keytool -genkeypair`, RSA 4096, 10950 Tage, `CN=Mosaik`) und legt Datei, Base64-Text und SHA-256-Fingerabdruck als Artefakt mit einem Tag Aufbewahrung ab. **Erster Schritt: abbrechen, wenn `github.event.repository.private` nicht `true` ist**, denn Artefakte eines öffentlichen Repositorys kann jeder angemeldete GitHub-Nutzer laden. Bricht auch ab, wenn `MOSAIK_KEYSTORE_BASE64` schon gesetzt ist.
-- [ ] **Schritt 7:** `release.yml` bei Tag `v*`: Tag muss zur Version in `package.json` passen; Node 24, Temurin 21, `sdkmanager "platforms;android-37.0" "build-tools;37.0.0"`; `npm ci`, `check`, `build`, `npx cap sync android`, `./gradlew assembleRelease`; `apksigner verify`; APK als `mosaik-<version>.apk` ins Release.
+- [ ] **Schritt 5:** `android/app/build.gradle`: `versionName` aus `package.json`, `versionCode` = Haupt × 10000 + Neben × 100 + Korrektur. Signatur aus `TAGEBUCH_KEYSTORE` (Pfad) und `TAGEBUCH_KEYSTORE_PASSWORD`, Alias `tagebuch`. Fehlen sie, entsteht eine unsignierte APK statt eines Abbruchs.
+- [ ] **Schritt 6:** `keystore.yml`, nur von Hand startbar. Erzeugt mit dem Secret `TAGEBUCH_KEYSTORE_PASSWORD` einen Schlüssel (`keytool -genkeypair`, RSA 4096, 10950 Tage, `CN=Tagebuch`) und legt Datei, Base64-Text und SHA-256-Fingerabdruck als Artefakt mit einem Tag Aufbewahrung ab. **Erster Schritt: abbrechen, wenn `github.event.repository.private` nicht `true` ist**, denn Artefakte eines öffentlichen Repositorys kann jeder angemeldete GitHub-Nutzer laden. Bricht auch ab, wenn `TAGEBUCH_KEYSTORE_BASE64` schon gesetzt ist.
+- [ ] **Schritt 7:** `release.yml` bei Tag `v*`: Tag muss zur Version in `package.json` passen; Node 24, Temurin 21, `sdkmanager "platforms;android-37.0" "build-tools;37.0.0"`; `npm ci`, `check`, `build`, `npx cap sync android`, `./gradlew assembleRelease`; `apksigner verify`; APK als `tagebuch-<version>.apk` ins Release.
 - [ ] **Schritt 8:** `src/main.js` zeigt vorläufig nur einen Zähler, der über `createSession` speichert. Lokal bauen und prüfen:
 
 ```bash
@@ -255,7 +255,7 @@ npm run build && npx cap sync android && (cd android && ./gradlew assembleReleas
 $ANDROID_HOME/build-tools/37.0.0/aapt2 dump badging android/app/build/outputs/apk/release/*.apk | grep -E 'package|uses-permission'
 ```
 
-  Erwartet: `io.github.flog93.mosaik`; weder `INTERNET` noch `SCHEDULE_EXACT_ALARM`. Antwortet Maven Central mit 429, Googles Spiegel `https://maven-central.storage-download.googleapis.com/maven2/` über ein Init-Skript nutzen, nicht im Repository.
+  Erwartet: `io.github.flog93.tagebuch`; weder `INTERNET` noch `SCHEDULE_EXACT_ALARM`. Antwortet Maven Central mit 429, Googles Spiegel `https://maven-central.storage-download.googleapis.com/maven2/` über ein Init-Skript nutzen, nicht im Repository.
 - [ ] **Schritt 9:** `docs/installation.md` für den Besitzer: Secrets anlegen, Schlüssel erzeugen und **im Passwortmanager sichern**, Artefakt löschen; kostenloses Google-Konto „limited distribution“ einrichten (Google-Konto mit Bestätigung in zwei Schritten, Zahlungsprofil, Kontakt-E-Mail; kein Ausweis), Paketname und Fingerabdruck registrieren, ihr Gerät per Link oder QR-Code einladen; APK laden und installieren. Abläufe vorher auf der offiziellen Seite nachlesen: `developer.android.com/developer-verification/guides/limited-distribution`.
 - [ ] **Schritt 10:** Commit „Ergänze Android-Projekt und Release-Ablauf“, Tags `v0.1.0` und danach `v0.1.1`.
 
@@ -409,7 +409,7 @@ assert.equal(cards[2].text, 'Anfangs im Schnitt 4,5, zuletzt 7,4.')
 
 **Liefert:** `createBackup(state, password, now): Promise<{ name, text }>`, `readBackup(text, password): Promise<State>` (wirft `NotABackupError`, `WrongPasswordError`, `NewerVersionError`, `InvalidDataError`), `backupHintDue(state, today): boolean`, `withImported(current, imported): State` (behält `current.settings`).
 
-- [ ] **Schritt 1: Tests schreiben:** Hin und zurück ergibt denselben Inhalt; Name `mosaik-sicherung-2027-01-10.json`; Klartext taucht nicht in der Datei auf; falsches Passwort; irgendeine JSON-Datei → `NotABackupError`; Datei mit `iterations` unter 100 000 oder über 5 000 000 → `NotABackupError` (kein Einfrieren); `withImported` lässt `lock` und `reminderTime` unverändert. `backupHintDue`: nein ohne Einträge; ja, wenn die letzte Sicherung, ersatzweise der älteste Eintrag, mindestens 30 Tage her ist **und** die Karte nicht in den letzten 30 Tagen weggeklickt wurde.
+- [ ] **Schritt 1: Tests schreiben:** Hin und zurück ergibt denselben Inhalt; Name `tagebuch-sicherung-2027-01-10.json`; Klartext taucht nicht in der Datei auf; falsches Passwort; irgendeine JSON-Datei → `NotABackupError`; Datei mit `iterations` unter 100 000 oder über 5 000 000 → `NotABackupError` (kein Einfrieren); `withImported` lässt `lock` und `reminderTime` unverändert. `backupHintDue`: nein ohne Einträge; ja, wenn die letzte Sicherung, ersatzweise der älteste Eintrag, mindestens 30 Tage her ist **und** die Karte nicht in den letzten 30 Tagen weggeklickt wurde.
 - [ ] **Schritt 2:** Umsetzen. Passwort zweimal, mindestens 8 Zeichen, Hinweis „Ohne dieses Passwort lässt sich die Sicherung nicht öffnen. Niemand kann es zurücksetzen.“ `lastBackupAt` nur nach `'shared'` setzen, `undoable: false`. Dateiauswahl **ohne** `accept`, sonst graut Android passende Dateien aus. Vor dem Einspielen zeigen, was ersetzt wird („3 Bereiche, 41 Einträge“), danach „Rückgängig“.
 - [ ] **Schritt 3:** Karte auf der Startseite, wegklickbar: „Magst du deine Einträge sichern? Dann gehen sie bei einem Handywechsel nicht verloren.“ „Alles löschen“: erst nach Eingabe von `LÖSCHEN`, dann `session.wipe()`, `cleanExports()`, Erinnerung aus, Startseite.
 - [ ] **Schritt 4:** Einspielen auch im Startzustand `corrupt` anbinden (über `recover`). Grün, Commit „Ergänze verschlüsselte Sicherung“.
@@ -426,10 +426,10 @@ defaultPdfOptions(state, filter): PdfOptions          // notes: false, title: 'M
 buildPdfModel(state, options): PdfModel               // Blöcke je Zwang: highlights, numbers, chart, days
 pdfText(text: string): string                         // entfernt Emojis, Variantenzeichen, Verbinder
 renderPdf(model, JsPDF, fonts: { regular: string, bold: string }): jsPDF
-pdfFileName(range): string                            // 'mosaik-2026-12-01-bis-2026-12-31.pdf'
+pdfFileName(range): string                            // 'tagebuch-2026-12-01-bis-2026-12-31.pdf'
 ```
 
-- [ ] **Schritt 1: Tests schreiben:** Zahlen gleichen `summarize` (63, 20). Notizen fehlen in der Voreinstellung **im ganzen Modell**, auch nicht versteckt. `pdfText('Tür 🌱 geschafft 👩‍⚕️!')` → `'Tür geschafft !'` (doppelte Leerzeichen zusammenfassen). Zwang mit 40 Zeichen Namen und 200 Einträge mit 1000-Zeichen-Notizen: mehrere Seiten, jede Textzeile liegt innerhalb der Seitenränder (gezeichnete Koordinaten über eine Aufzeichnung der `text`-Aufrufe prüfen). Kein Name und kein Hinweis auf Mosaik in den Datei-Eigenschaften außer dem Titel.
+- [ ] **Schritt 1: Tests schreiben:** Zahlen gleichen `summarize` (63, 20). Notizen fehlen in der Voreinstellung **im ganzen Modell**, auch nicht versteckt. `pdfText('Tür 🌱 geschafft 👩‍⚕️!')` → `'Tür geschafft !'` (doppelte Leerzeichen zusammenfassen). Zwang mit 40 Zeichen Namen und 200 Einträge mit 1000-Zeichen-Notizen: mehrere Seiten, jede Textzeile liegt innerhalb der Seitenränder (gezeichnete Koordinaten über eine Aufzeichnung der `text`-Aufrufe prüfen). Kein Name und kein Hinweis auf die App in den Datei-Eigenschaften außer dem Titel.
 - [ ] **Schritt 2:** Umsetzen nach Bild 8: A4 hoch, Noto Sans eingebettet, Kopffläche in der Farbe des Zwangs, runde Karten, „Seite x von y“. Diagramme als Linien und Flächen aus `chartGeometry`, kein Bildschirmfoto. Überschrift nie allein am Seitenende. jsPDF erst beim Export laden (`import()`).
 - [ ] **Schritt 3:** Export-Blatt mit Auswahl und dem Hinweis „Das PDF ist nicht geschützt. Wer die Datei hat, kann sie lesen.“ `cleanExports()` läuft bei jedem App-Start.
 - [ ] **Schritt 4:** Ein Beispiel rendern, mit `pdftoppm -r 80 -png` in Bilder wandeln und **jede Seite ansehen**: Umlaute, lange Namen, Umbrüche, leere Abschnitte. Commit „Ergänze PDF-Export“.
@@ -441,8 +441,8 @@ pdfFileName(range): string                            // 'mosaik-2026-12-01-bis-
 **Liefert:** `createLock({ enabled, now }): { locked: boolean, onPause(), onResume(), unlocked() }` – gesperrt beim Start und nach mindestens 60 s im Hintergrund.
 
 - [ ] **Schritt 1: Tests schreiben:** 59 s → offen, 60 s → gesperrt, ausgeschaltet → nie. Ablauf: Gesperrt ist der Inhalt nicht im DOM, nicht nur verdeckt. Abbruch lässt „Entsperren“ stehen. `no-device-lock` öffnet mit dem Hinweis „Dein Handy hat keine Bildschirmsperre mehr. Die App-Sperre ist deshalb aus.“ Einschalten verlangt einmal erfolgreiches Entsperren. Ein offener Eintrag ist nach dem Entsperren wieder da.
-- [ ] **Schritt 2:** Erinnerung: aus als Voreinstellung, eine Uhrzeit, Vorschlag 19:00. Bei `'denied'` bleibt der Schalter aus: „Android erlaubt Mosaik gerade keine Benachrichtigungen. Du kannst das in den Handy-Einstellungen ändern.“ Sperre und Erinnerung mit `undoable: false` speichern.
-- [ ] **Schritt 3:** Hilfe: „Mosaik ist ein Notizbuch und ersetzt keine Behandlung. Wenn es dir schlecht geht, sprich mit jemandem.“ Darunter als `tel:`-Knöpfe 112 (Notruf), 116 117 (ärztlicher Bereitschaftsdienst), 0800 111 0 111 und 0800 111 0 222 (TelefonSeelsorge). Nummern vorher auf den offiziellen Seiten prüfen und das Datum im Code vermerken. „Über die App“: Version, Lizenzen, „Deine Einträge bleiben auf diesem Handy.“
+- [ ] **Schritt 2:** Erinnerung: aus als Voreinstellung, eine Uhrzeit, Vorschlag 19:00. Bei `'denied'` bleibt der Schalter aus: „Android erlaubt der App gerade keine Benachrichtigungen. Du kannst das in den Handy-Einstellungen ändern.“ Sperre und Erinnerung mit `undoable: false` speichern.
+- [ ] **Schritt 3:** Hilfe: „Diese App ist ein Notizbuch und ersetzt keine Behandlung. Wenn es dir schlecht geht, sprich mit jemandem.“ Darunter als `tel:`-Knöpfe 112 (Notruf), 116 117 (ärztlicher Bereitschaftsdienst), 0800 111 0 111 und 0800 111 0 222 (TelefonSeelsorge). Nummern vorher auf den offiziellen Seiten prüfen und das Datum im Code vermerken. „Über die App“: Version, Lizenzen, „Deine Einträge bleiben auf diesem Handy.“
 - [ ] **Schritt 4:** Grün, Commit „Ergänze Sperre, Erinnerung und Hilfe“.
 
 ---
