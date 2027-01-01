@@ -340,7 +340,7 @@ series(state, filter, measure: 'count' | scaleId): { bucket: 'day'|'week', point
 dailyValues(state, filter, measure): Map<string, number>   // Anzahl je Tag summiert, Skala je Tag gemittelt
 ```
 
-- [ ] **Schritt 1: Test schreiben** mit `decemberState()`, Zwang `k`, ganzer Dezember. Mittelwerte ungerundet berechnen, hier gerundet verglichen:
+- [x] **Schritt 1: Test schreiben** mit `decemberState()`, Zwang `k`, ganzer Dezember. Mittelwerte ungerundet berechnen, hier gerundet verglichen:
 
 ```js
 assert.deepEqual([r.total, r.daysWithEntry, r.daysWithAny, r.countDays, formatNumber(r.avgCount)], [63, 20, 19, 20, '3,2'])
@@ -353,8 +353,8 @@ assert.deepEqual(week.points, [['2026-12-01', 21], ['2026-12-07', 20], ['2026-12
 // ohne Einträge: total 0, avgCount null, scales [], nie NaN
 ```
 
-- [ ] **Schritt 2:** Umsetzen. Wochenpunkt trägt den Montag, frühestens `range.from`; Anzahl als Summe, Skala als Mittel der Werte. `avgCount` teilt durch Tage **mit notierter Anzahl**. `avgResist` erst ab 3 Tagen mit Standhalten-Wert.
-- [ ] **Schritt 3:** Grün, Commit „Berechne Auswertung“.
+- [x] **Schritt 2:** Umsetzen. Wochenpunkt trägt den Montag, frühestens `range.from`; Anzahl als Summe, Skala als Mittel der Werte. `avgCount` teilt durch Tage **mit notierter Anzahl**. `avgResist` erst ab 3 Tagen mit Standhalten-Wert.
+- [x] **Schritt 3:** Grün, Commit „Berechne Auswertung“.
 
 ### Aufgabe 9: Lichtblicke berechnen
 
