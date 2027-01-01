@@ -194,7 +194,7 @@ createSession(store: Store): Session
 
 Dateien `tagebuch-a.json` (ungerade Revision) und `tagebuch-b.json` (gerade). Hülle: `{ format: 'tagebuch-daten', revision, checksum, state }`, wobei `state` der **JSON-Text** ist und `checksum` dessen SHA-256.
 
-- [ ] **Schritt 1: Tests schreiben**, mit einem `FileStore` im Arbeitsspeicher, der Fehler und halbe Schreibvorgänge nachstellen kann:
+- [x] **Schritt 1: Tests schreiben**, mit einem `FileStore` im Arbeitsspeicher, der Fehler und halbe Schreibvorgänge nachstellen kann:
 
 | Test | Erwartung |
 |---|---|
@@ -212,8 +212,8 @@ Dateien `tagebuch-a.json` (ungerade Revision) und `tagebuch-b.json` (gerade). H�
 | `wipe()` auf der Session | `labels()` leer |
 | Speichern scheitert | Zustand bleibt im Speicher, `onSaveError` meldet es |
 
-- [ ] **Schritt 2:** Rot, umsetzen, grün. `save` arbeitet eine Warteschlange mit höchstens einem laufenden und einem wartenden Stand ab. `lastStep()` liefert eine fortlaufende Nummer des neuesten Schritts, 0 wenn keiner da ist.
-- [ ] **Schritt 3:** Commit „Ergänze ausfallsichere Ablage und Rückgängig“.
+- [x] **Schritt 2:** Rot, umsetzen, grün. `save` arbeitet eine Warteschlange mit höchstens einem laufenden und einem wartenden Stand ab. `lastStep()` liefert eine fortlaufende Nummer des neuesten Schritts, 0 wenn keiner da ist.
+- [x] **Schritt 3:** Commit „Ergänze ausfallsichere Ablage und Rückgängig“.
 
 ### Aufgabe 4: Plattform, Android-Projekt und signierte Probe-APK
 
