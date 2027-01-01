@@ -373,7 +373,7 @@ Texte (Einzahl in Klammern); `{name}` in typografischen Anführungszeichen:
 | free | {n} Tage ganz ohne. (Ein Tag ganz ohne.) | Da hast du notiert: kein Zwang. |
 | looked | Du hast an {n} Tagen hingeschaut. (an einem Tag) | Auch schwere Tage gehören dazu. |
 
-- [ ] **Schritt 1: Test schreiben:**
+- [x] **Schritt 1: Test schreiben:**
 
 ```js
 const cards = highlights(decemberState(), { compulsionId: 'k', range: december })
@@ -386,8 +386,8 @@ assert.equal(cards[2].text, 'Anfangs im Schnitt 4,5, zuletzt 7,4.')
 
   Dazu: 4 statt 5 Werte in einer Hälfte → kein Vergleich. Rückgang 14 % → keine Karte, genau 15 % → Karte. Skala genau 1,0 besser → Karte; eine belastende Skala, die steigt → keine. Verlauf rückwärts (es wird schlimmer), Standhalten überall unter 7, keine Hilfen → nur `looked`. Ohne Einträge → `[]`. „Alle“: nie `rarer`; der 19. Dezember zählt nicht als `free`, weil `o` dort 1 hat; fehlt der Eintrag von `o` ganz, zählt er auch nicht. Januar am 10. betrachtet (`rangeOf`): Hälften teilen den 1. bis 10., nicht den ganzen Monat.
   Kein Titel und kein Text enthält „Serie“, „in Folge“, „wirkt“, „weil“, „leider“.
-- [ ] **Schritt 2:** Umsetzen. Bei mehreren verbesserten Skalen nur die mit der größten Verbesserung. Vergleiche mit Toleranz `1e-9`. `looked` nur, wenn sonst keine Karte entsteht.
-- [ ] **Schritt 3:** Grün, Commit „Berechne Lichtblicke“. (Bild 7 zeigt 4,3 und 1,8, weil dort anders geteilt wurde. Es gilt der Test.)
+- [x] **Schritt 2:** Umsetzen. Bei mehreren verbesserten Skalen nur die mit der größten Verbesserung. Vergleiche mit Toleranz `1e-9`. `looked` nur, wenn sonst keine Karte entsteht.
+- [x] **Schritt 3:** Grün, Commit „Berechne Lichtblicke“. (Bild 7 zeigt 4,3 und 1,8, weil dort anders geteilt wurde. Es gilt der Test.)
 
 ### Aufgabe 10: Auswertung zeichnen
 
