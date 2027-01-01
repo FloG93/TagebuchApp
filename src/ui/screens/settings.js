@@ -4,6 +4,7 @@ import { compact, el, once, toast } from '../dom.js'
 import { iconButton } from '../header.js'
 import { icon } from '../icons.js'
 import { foot } from '../nav.js'
+import { backupSection, wipeSection } from './backup.js'
 import { confirmSheet } from './confirm-sheet.js'
 import { helperSheet } from './helper-sheet.js'
 import { nameSheet } from './name-sheet.js'
@@ -125,8 +126,14 @@ const steps = {
   },
 }
 
+/** @type {Section} */
+const backup = { title: 'Sicherung', body: backupSection }
+
+/** @type {Section} */
+const wipe = { title: 'Alles löschen', body: wipeSection }
+
 /** @type {Record<string, Section>} */
-const SECTIONS = { skalen: scales, hilfen: helpers, archiv: archive, schritte: steps }
+const SECTIONS = { skalen: scales, hilfen: helpers, sicherung: backup, archiv: archive, schritte: steps, loeschen: wipe }
 
 /** @param {App} app @param {import('../router.js').Params} params */
 export function settingsScreen(app, { section }) {

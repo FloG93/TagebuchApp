@@ -14,6 +14,7 @@ import { compulsionFormScreen } from './screens/compulsion-form.js'
 import { compulsionsScreen } from './screens/compulsions.js'
 import { insightsScreen } from './screens/insights.js'
 import { settingsScreen } from './screens/settings.js'
+import { restoreSheet } from './screens/backup.js'
 import { confirmSheet } from './screens/confirm-sheet.js'
 
 /** @typedef {import('./router.js').ScreenName} ScreenName */
@@ -32,6 +33,7 @@ import { confirmSheet } from './screens/confirm-sheet.js'
  * @property {(cb: () => void) => void} onLeave wird beim Verlassen oder Neuzeichnen gerufen
  * @property {(cb: () => void) => void} onPause wird gerufen, wenn die App in den Hintergrund geht
  * @property {() => void} keepOnResume beim Zurückkehren nicht neu zeichnen
+ * @property {() => void} settingsChanged Sperre neu übernehmen
  */
 
 /** @typedef {(app: App, params: Params) => HTMLElement} Screen */
@@ -121,6 +123,10 @@ export function createApp(root, session, platform) {
         el('p', {}, newer
           ? 'Deine Daten stammen aus einer neueren Version der App. Bitte installiere die neuere Version.'
           : 'Deine Daten lassen sich gerade nicht lesen. Es wurde nichts überschrieben.'),
+        newer ? null : el('button', { type: 'button', class: 'button primary', onclick: () => restoreSheet(app, async (next) => {
+          await session.recover(next)
+          app.go(HOME, { replace: true })
+        }) }, 'Sicherung einspielen'),
         newer ? null : el('button', { type: 'button', class: 'button ghost', onclick: once(() => {
           confirmSheet({
             title: 'Neu beginnen?',
@@ -172,6 +178,7 @@ export function createApp(root, session, platform) {
     keepOnResume() {
       keep = true
     },
+    settingsChanged() {},
   }
 
   session.onChange(() => {

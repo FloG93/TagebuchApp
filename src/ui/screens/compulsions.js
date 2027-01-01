@@ -1,4 +1,5 @@
 /** Startseite: die Bereiche als farbige Bubbles. */
+import { backupHintDue } from '../../core/backup.js'
 import { deleteCompulsion, entriesOf, moveCompulsion, updateCompulsion } from '../../core/model.js'
 import { compact, el, once, openSheet } from '../dom.js'
 import { iconButton } from '../header.js'
@@ -20,12 +21,26 @@ export function compulsionsScreen(app) {
     el('main', { class: 'stack' },
       ...compact(
         visible.length === 0 && el('p', { class: 'invite' }, 'Lege deinen ersten Bereich an, wenn du magst. Ein Name genügt.'),
+        backupHintDue(app.session.state, app.today()) && backupCard(app),
         ...visible.map((c, i) => bubble(app, c, i, visible.length)),
         add)),
     foot(
       visible.length > 0 && el('div', { class: 'actions' },
         el('button', { type: 'button', class: 'button primary', onclick: () => app.go(`#/tag/${app.today()}`) }, 'Heute eintragen')),
       nav(app, 'compulsions')))
+}
+
+/** @param {App} app */
+function backupCard(app) {
+  return el('section', { class: 'card stack' },
+    el('p', {}, 'Magst du deine Einträge sichern? Dann gehen sie bei einem Handywechsel nicht verloren.'),
+    el('div', { class: 'row' },
+      el('button', { type: 'button', class: 'button ghost', onclick: () => app.go('#/einstellungen/sicherung') }, 'Sichern'),
+      el('button', { type: 'button', class: 'button', onclick: once(async () => {
+        const { state } = app.session
+        await app.session.commit({ ...state, settings: { ...state.settings, backupHintAt: app.today() } }, { label: 'Hinweis ausgeblendet', undoable: false })
+        app.render()
+      }) }, 'Später')))
 }
 
 /** @param {App} app @param {Compulsion} c @param {number} index @param {number} total */

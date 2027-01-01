@@ -109,8 +109,9 @@ export function downloadBlob(blob, fileName) {
  * @returns {() => void} schließt das Blatt
  */
 export function openSheet(content, onClose) {
-  // Doppeltipp: kein zweites Blatt direkt über dem ersten.
-  if (lastSheet && performance.now() - lastSheet.at < 400 && lastSheet.isOpen()) return lastSheet.close
+  // Doppeltipp: nicht zweimal dasselbe Blatt übereinander.
+  const text = content.textContent
+  if (lastSheet && lastSheet.text === text && performance.now() - lastSheet.at < 400 && lastSheet.isOpen()) return lastSheet.close
   const root = document.querySelector('#sheet-root') ?? document.body
   const panel = el('div', { class: 'sheet', role: 'dialog', 'aria-modal': 'true' }, el('div', { class: 'sheet-inner' }, content))
   const scrim = el('div', { class: 'scrim' })
@@ -145,7 +146,7 @@ export function openSheet(content, onClose) {
   sheets.push({ id, shut })
   const first = panel.querySelector('input, select, textarea, button')
   if (first instanceof HTMLElement) first.focus()
-  lastSheet = { at: performance.now(), close, isOpen: () => open }
+  lastSheet = { at: performance.now(), text, close, isOpen: () => open }
   return close
 }
 
@@ -171,7 +172,7 @@ function onSheetBack() {
 }
 
 /** Zuletzt geöffnetes Blatt (für den Doppeltipp-Schutz in `openSheet`). */
-/** @type {{ at: number, close: () => void, isOpen: () => boolean } | null} */
+/** @type {{ at: number, text: string | null, close: () => void, isOpen: () => boolean } | null} */
 let lastSheet = null
 
 /**
