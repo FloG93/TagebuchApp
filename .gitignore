@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.superpowers/
+*.keystore
+*.jks
+*.p12
+*.log

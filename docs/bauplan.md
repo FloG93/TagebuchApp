@@ -75,9 +75,9 @@ docs/                       entwurf.md, entwuerfe.html, bauplan.md, pruefliste.m
 
 **Liefert:** `npm run check` (= `typecheck` + `test`), `npm run build`, `npm run test:ui`; aus `dom.js`: `el, field, textInput, textArea, downloadBlob, openSheet(content, onClose) → close, once, toast(text, undo?, ms = 8000), compact`; aus `crypto.js`: `encryptJson(value, password, iterations?)`, `decryptJson(envelope, password)`, `sha256Hex(bytes)`, `bytesToBase64`, `base64ToBytes`, `WrongPasswordError`.
 
-- [ ] **Schritt 1:** Pakete in den Versionen von oben festschreiben, `"type": "module"`, `"engines": {"node": ">=24"}`. `tsconfig.json` aus `Privat-Projekte` übernehmen, `include`: `src/**/*.js`, `tests/**/*.mjs`.
-- [ ] **Schritt 2:** Vorlagen kopieren und laut Tabelle anpassen. Schriftlizenzen mitnehmen.
-- [ ] **Schritt 3: Test schreiben** (`tests/crypto.test.mjs`)
+- [x] **Schritt 1:** Pakete in den Versionen von oben festschreiben, `"type": "module"`, `"engines": {"node": ">=24"}`. `tsconfig.json` aus `Privat-Projekte` übernehmen, `include`: `src/**/*.js`, `tests/**/*.mjs`.
+- [x] **Schritt 2:** Vorlagen kopieren und laut Tabelle anpassen. Schriftlizenzen mitnehmen.
+- [x] **Schritt 3: Test schreiben** (`tests/crypto.test.mjs`)
 
 ```js
 it('verschlüsselt und entschlüsselt Umlaute und Emojis', async () => {
@@ -91,10 +91,10 @@ it('meldet ein falsches Passwort', async () => {
 })
 ```
 
-- [ ] **Schritt 4:** `index.html` mit `lang="de"`, `viewport-fit=cover` und `#app`, `#sheet-root`, `#toast`. In `vite.config.js` setzt ein kleines Plugin (`apply: 'build'`, `transformIndexHtml`) diese Richtlinie, damit der Entwicklungsserver weiter funktioniert: `default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'`.
-- [ ] **Schritt 5:** `check.yml` bei jedem Push: Node 24, `npm ci`, `npm run check`, `npm run build`.
-- [ ] **Schritt 6:** `CLAUDE.md` mit den „Regeln für alle Aufgaben“ und den Schutzregeln aus dem Entwurf anlegen, `README.md` kurz.
-- [ ] **Schritt 7:** `npm run check && npm run build` → beides ohne Fehler. Commit „Lege Grundgerüst an“.
+- [x] **Schritt 4:** `index.html` mit `lang="de"`, `viewport-fit=cover` und `#app`, `#sheet-root`, `#toast`. In `vite.config.js` setzt ein kleines Plugin (`apply: 'build'`, `transformIndexHtml`) diese Richtlinie, damit der Entwicklungsserver weiter funktioniert: `default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'`.
+- [x] **Schritt 5:** `check.yml` bei jedem Push: Node 24, `npm ci`, `npm run check`, `npm run build`.
+- [x] **Schritt 6:** `CLAUDE.md` mit den „Regeln für alle Aufgaben“ und den Schutzregeln aus dem Entwurf anlegen, `README.md` kurz.
+- [x] **Schritt 7:** `npm run check && npm run build` → beides ohne Fehler. Commit „Lege Grundgerüst an“.
 
 ### Aufgabe 2: Datenmodell und Kalendertage
 
