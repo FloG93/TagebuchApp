@@ -9,6 +9,7 @@ import { confirmSheet } from './confirm-sheet.js'
 import { helperSheet } from './helper-sheet.js'
 import { nameSheet } from './name-sheet.js'
 import { pdfSection } from './pdf-export.js'
+import { aboutSection, helpSection, lockSection, reminderSection } from './protection.js'
 import { scaleSheet } from './scale-sheet.js'
 
 /** @typedef {import('../app.js').App} App */
@@ -136,8 +137,17 @@ const pdf = { title: 'PDF', body: pdfSection }
 /** @type {Section} */
 const wipe = { title: 'Alles löschen', body: wipeSection }
 
+/** @type {Section} */
+const lock = { title: 'App-Sperre', body: lockSection }
+/** @type {Section} */
+const reminder = { title: 'Erinnerung', body: reminderSection }
+/** @type {Section} */
+const help = { title: 'Hilfe', body: helpSection }
+/** @type {Section} */
+const about = { title: 'Über die App', body: aboutSection }
+
 /** @type {Record<string, Section>} */
-const SECTIONS = { skalen: scales, hilfen: helpers, sicherung: backup, pdf, archiv: archive, schritte: steps, loeschen: wipe }
+const SECTIONS = { skalen: scales, hilfen: helpers, sperre: lock, erinnerung: reminder, sicherung: backup, pdf, archiv: archive, schritte: steps, hilfe: help, ueber: about, loeschen: wipe }
 
 /** @param {App} app @param {import('../router.js').Params} params */
 export function settingsScreen(app, { section }) {

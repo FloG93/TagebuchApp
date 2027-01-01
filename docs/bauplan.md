@@ -440,10 +440,10 @@ pdfFileName(range): string                            // 'tagebuch-2026-12-01-bi
 
 **Liefert:** `createLock({ enabled, now }): { locked: boolean, onPause(), onResume(), unlocked() }` – gesperrt beim Start und nach mindestens 60 s im Hintergrund.
 
-- [ ] **Schritt 1: Tests schreiben:** 59 s → offen, 60 s → gesperrt, ausgeschaltet → nie. Ablauf: Gesperrt ist der Inhalt nicht im DOM, nicht nur verdeckt. Abbruch lässt „Entsperren“ stehen. `no-device-lock` öffnet mit dem Hinweis „Dein Handy hat keine Bildschirmsperre mehr. Die App-Sperre ist deshalb aus.“ Einschalten verlangt einmal erfolgreiches Entsperren. Ein offener Eintrag ist nach dem Entsperren wieder da.
-- [ ] **Schritt 2:** Erinnerung: aus als Voreinstellung, eine Uhrzeit, Vorschlag 19:00. Bei `'denied'` bleibt der Schalter aus: „Android erlaubt der App gerade keine Benachrichtigungen. Du kannst das in den Handy-Einstellungen ändern.“ Sperre und Erinnerung mit `undoable: false` speichern.
-- [ ] **Schritt 3:** Hilfe: „Diese App ist ein Notizbuch und ersetzt keine Behandlung. Wenn es dir schlecht geht, sprich mit jemandem.“ Darunter als `tel:`-Knöpfe 112 (Notruf), 116 117 (ärztlicher Bereitschaftsdienst), 0800 111 0 111 und 0800 111 0 222 (TelefonSeelsorge). Nummern vorher auf den offiziellen Seiten prüfen und das Datum im Code vermerken. „Über die App“: Version, Lizenzen, „Deine Einträge bleiben auf diesem Handy.“
-- [ ] **Schritt 4:** Grün, Commit „Ergänze Sperre, Erinnerung und Hilfe“.
+- [x] **Schritt 1: Tests schreiben:** 59 s → offen, 60 s → gesperrt, ausgeschaltet → nie. Ablauf: Gesperrt ist der Inhalt nicht im DOM, nicht nur verdeckt. Abbruch lässt „Entsperren“ stehen. `no-device-lock` öffnet mit dem Hinweis „Dein Handy hat keine Bildschirmsperre mehr. Die App-Sperre ist deshalb aus.“ Einschalten verlangt einmal erfolgreiches Entsperren. Ein offener Eintrag ist nach dem Entsperren wieder da.
+- [x] **Schritt 2:** Erinnerung: aus als Voreinstellung, eine Uhrzeit, Vorschlag 19:00. Bei `'denied'` bleibt der Schalter aus: „Android erlaubt der App gerade keine Benachrichtigungen. Du kannst das in den Handy-Einstellungen ändern.“ Sperre und Erinnerung mit `undoable: false` speichern.
+- [x] **Schritt 3:** Hilfe: „Diese App ist ein Notizbuch und ersetzt keine Behandlung. Wenn es dir schlecht geht, sprich mit jemandem.“ Darunter als `tel:`-Knöpfe 112 (Notruf), 116 117 (ärztlicher Bereitschaftsdienst), 0800 111 0 111 und 0800 111 0 222 (TelefonSeelsorge). Nummern vorher auf den offiziellen Seiten prüfen und das Datum im Code vermerken. „Über die App“: Version, Lizenzen, „Deine Einträge bleiben auf diesem Handy.“
+- [x] **Schritt 4:** Grün, Commit „Ergänze Sperre, Erinnerung und Hilfe“.
 
 ---
 

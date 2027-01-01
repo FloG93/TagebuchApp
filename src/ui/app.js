@@ -3,8 +3,10 @@
  * Jeder Bildschirm ist eine Funktion `(app, params) => HTMLElement`.
  */
 import { todayISO } from '../core/dates.js'
+import { createLock } from '../core/lock.js'
 import { createState } from '../core/model.js'
 import { closeSheets, el, hideToast, once, toast } from './dom.js'
+import { lockScreen } from './lock-screen.js'
 import { HOME, parseRoute } from './router.js'
 import { compulsionScreen } from './screens/compulsion.js'
 import { calendarScreen } from './screens/calendar.js'
@@ -78,6 +80,24 @@ export function createApp(root, session, platform) {
   /** Schritt, zu dem die sichtbare Meldung gehört. */
   let toastFor = 0
 
+  const lock = createLock({ enabled: () => session.state.settings.lock, now: () => Date.now() })
+  /** Je Sperre fragt die App nur einmal von selbst. */
+  let asked = false
+
+  async function unlock() {
+    const result = await platform.unlock()
+    if (result === 'failed') return
+    lock.unlocked()
+    asked = false
+    if (result === 'no-device-lock') {
+      const { state } = session
+      await session.commit({ ...state, settings: { ...state.settings, lock: false } }, { label: 'App-Sperre aus', undoable: false })
+      void platform.setPreviewHidden(false)
+      toast('Dein Handy hat keine Bildschirmsperre mehr. Die App-Sperre ist deshalb aus.', undefined, 15_000)
+    }
+    render()
+  }
+
   const depth = () => /** @type {number} */ (history.state?.depth ?? 0)
 
   function leave() {
@@ -91,6 +111,20 @@ export function createApp(root, session, platform) {
 
   function render() {
     leave()
+    if (lock.locked) {
+      // Nichts vom Inhalt bleibt im Dokument, auch keine Blätter und Meldungen.
+      closeSheets()
+      hideToast()
+      toastFor = 0
+      shownHash = location.hash
+      stage.replaceChildren(lockScreen(unlock))
+      root.classList.remove('arriving')
+      if (!asked) {
+        asked = true
+        void unlock()
+      }
+      return
+    }
     let route = parseRoute(location.hash)
     const { id } = route.params
     if (id !== undefined && !session.state.compulsions.some((c) => c.id === id)) route = { screen: 'compulsions', params: {} }
@@ -178,7 +212,9 @@ export function createApp(root, session, platform) {
     keepOnResume() {
       keep = true
     },
-    settingsChanged() {},
+    settingsChanged() {
+      void platform.setPreviewHidden(session.state.settings.lock)
+    },
   }
 
   session.onChange(() => {
@@ -216,18 +252,26 @@ export function createApp(root, session, platform) {
 
   platform.onLifecycle({
     pause() {
+      lock.onPause()
       for (const callback of pausing) callback()
       void session.flush()
     },
     resume() {
-      if (!keep) render()
+      const wasLocked = lock.locked
+      lock.onResume()
+      // Schon gesperrt: Der Sperrbildschirm steht, er wird nicht neu gezeichnet.
+      if (lock.locked) {
+        if (!wasLocked) render()
+      } else if (!keep) render()
     },
     back() {
-      if (depth() > 0) history.back()
+      if (lock.locked) platform.leaveApp()
+      else if (depth() > 0) history.back()
       else platform.leaveApp()
     },
   })
 
   history.replaceState({ depth: 0 }, '', location.hash || HOME)
+  if (session.state.settings.lock) void platform.setPreviewHidden(true)
   return app
 }
