@@ -105,3 +105,13 @@ export function formatDay(iso) {
 export function formatMonth(month) {
   return `${MONTHS[Number(month.slice(5, 7)) - 1]} ${month.slice(0, 4)}`
 }
+
+/** „1. bis 31. Dezember 2026“ @param {Range} range */
+export function formatRange({ from, to }) {
+  /** @param {string} iso */
+  const day = (iso) => `${Number(iso.slice(8, 10))}.`
+  /** @param {string} iso */
+  const full = (iso) => `${day(iso)} ${formatMonth(iso.slice(0, 7))}`
+  if (from === to) return full(to)
+  return from.slice(0, 7) === to.slice(0, 7) ? `${day(from)} bis ${full(to)}` : `${full(from)} bis ${full(to)}`
+}

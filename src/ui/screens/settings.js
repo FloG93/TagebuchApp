@@ -8,6 +8,7 @@ import { backupSection, wipeSection } from './backup.js'
 import { confirmSheet } from './confirm-sheet.js'
 import { helperSheet } from './helper-sheet.js'
 import { nameSheet } from './name-sheet.js'
+import { pdfSection } from './pdf-export.js'
 import { scaleSheet } from './scale-sheet.js'
 
 /** @typedef {import('../app.js').App} App */
@@ -130,10 +131,13 @@ const steps = {
 const backup = { title: 'Sicherung', body: backupSection }
 
 /** @type {Section} */
+const pdf = { title: 'PDF', body: pdfSection }
+
+/** @type {Section} */
 const wipe = { title: 'Alles löschen', body: wipeSection }
 
 /** @type {Record<string, Section>} */
-const SECTIONS = { skalen: scales, hilfen: helpers, sicherung: backup, archiv: archive, schritte: steps, loeschen: wipe }
+const SECTIONS = { skalen: scales, hilfen: helpers, sicherung: backup, pdf, archiv: archive, schritte: steps, loeschen: wipe }
 
 /** @param {App} app @param {import('../router.js').Params} params */
 export function settingsScreen(app, { section }) {

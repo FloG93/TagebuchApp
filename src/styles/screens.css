@@ -128,3 +128,9 @@ summary { min-height: max(2.75rem, 44px); display: flex; align-items: center; co
 .line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; padding: 0.2rem 0; }
 .highlight { border-radius: var(--radius); background: var(--surface); padding: 1rem 1.15rem; }
 .highlight h2 { margin-bottom: 0.2rem; }
+
+fieldset { margin: 0; border: 0; min-width: 0; }
+legend { float: left; width: 100%; font-weight: 700; }
+.check { display: flex; align-items: center; gap: 0.75rem; min-height: max(2.75rem, 44px); clear: both; }
+.check input { flex: none; width: 1.4rem; height: 1.4rem; accent-color: var(--button); }
+.notice { border-radius: 1rem; background: #ffe79a; padding: 0.75rem 1rem; font-weight: 700; }

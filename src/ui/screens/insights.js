@@ -166,6 +166,9 @@ export function insightsScreen(app, { tab = 'zahlen' }) {
     el('header', { class: 'head' },
       el('div', { class: 'segments' }, toggle('zahlen', 'Zahlen'), toggle('lichtblicke', 'Lichtblicke')),
       iconButton('settings', 'Einstellungen', () => app.go('#/einstellungen'))),
-    el('main', { class: 'stack' }, filterBar(app), ...(tab === 'zahlen' ? numbers(app, filter) : brightSpots(app, filter))),
+    el('main', { class: 'stack' },
+      filterBar(app),
+      ...(tab === 'zahlen' ? numbers(app, filter) : brightSpots(app, filter)),
+      el('button', { type: 'button', class: 'button ghost', onclick: () => app.go('#/einstellungen/pdf') }, 'Als PDF teilen')),
     foot(nav(app, 'insights')))
 }

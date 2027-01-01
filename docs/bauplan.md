@@ -429,10 +429,10 @@ renderPdf(model, JsPDF, fonts: { regular: string, bold: string }): jsPDF
 pdfFileName(range): string                            // 'tagebuch-2026-12-01-bis-2026-12-31.pdf'
 ```
 
-- [ ] **Schritt 1: Tests schreiben:** Zahlen gleichen `summarize` (63, 20). Notizen fehlen in der Voreinstellung **im ganzen Modell**, auch nicht versteckt. `pdfText('Tür 🌱 geschafft 👩‍⚕️!')` → `'Tür geschafft !'` (doppelte Leerzeichen zusammenfassen). Zwang mit 40 Zeichen Namen und 200 Einträge mit 1000-Zeichen-Notizen: mehrere Seiten, jede Textzeile liegt innerhalb der Seitenränder (gezeichnete Koordinaten über eine Aufzeichnung der `text`-Aufrufe prüfen). Kein Name und kein Hinweis auf die App in den Datei-Eigenschaften außer dem Titel.
-- [ ] **Schritt 2:** Umsetzen nach Bild 8: A4 hoch, Noto Sans eingebettet, Kopffläche in der Farbe des Zwangs, runde Karten, „Seite x von y“. Diagramme als Linien und Flächen aus `chartGeometry`, kein Bildschirmfoto. Überschrift nie allein am Seitenende. jsPDF erst beim Export laden (`import()`).
-- [ ] **Schritt 3:** Export-Blatt mit Auswahl und dem Hinweis „Das PDF ist nicht geschützt. Wer die Datei hat, kann sie lesen.“ `cleanExports()` läuft bei jedem App-Start.
-- [ ] **Schritt 4:** Ein Beispiel rendern, mit `pdftoppm -r 80 -png` in Bilder wandeln und **jede Seite ansehen**: Umlaute, lange Namen, Umbrüche, leere Abschnitte. Commit „Ergänze PDF-Export“.
+- [x] **Schritt 1: Tests schreiben:** Zahlen gleichen `summarize` (63, 20). Notizen fehlen in der Voreinstellung **im ganzen Modell**, auch nicht versteckt. `pdfText('Tür 🌱 geschafft 👩‍⚕️!')` → `'Tür geschafft !'` (doppelte Leerzeichen zusammenfassen). Zwang mit 40 Zeichen Namen und 200 Einträge mit 1000-Zeichen-Notizen: mehrere Seiten, jede Textzeile liegt innerhalb der Seitenränder (gezeichnete Koordinaten über eine Aufzeichnung der `text`-Aufrufe prüfen). Kein Name und kein Hinweis auf die App in den Datei-Eigenschaften außer dem Titel.
+- [x] **Schritt 2:** Umsetzen nach Bild 8: A4 hoch, Noto Sans eingebettet, Kopffläche in der Farbe des Zwangs, runde Karten, „Seite x von y“. Diagramme als Linien und Flächen aus `chartGeometry`, kein Bildschirmfoto. Überschrift nie allein am Seitenende. jsPDF erst beim Export laden (`import()`).
+- [x] **Schritt 3:** Export-Blatt mit Auswahl und dem Hinweis „Das PDF ist nicht geschützt. Wer die Datei hat, kann sie lesen.“ `cleanExports()` läuft bei jedem App-Start.
+- [x] **Schritt 4:** Ein Beispiel rendern, mit `pdftoppm -r 80 -png` in Bilder wandeln und **jede Seite ansehen**: Umlaute, lange Namen, Umbrüche, leere Abschnitte. Commit „Ergänze PDF-Export“.
 
 ### Aufgabe 13: Sperre, Erinnerung, Hilfe
 
