@@ -75,6 +75,7 @@ export function createApp(root, session, platform) {
   /** @type {(() => void)[]} */
   let pausing = []
   let keep = false
+  let shownDay = ''
   /** @type {ReturnType<typeof setTimeout> | undefined} */
   let arriveTimer
   /** Schritt, zu dem die sichtbare Meldung gehört. */
@@ -139,6 +140,7 @@ export function createApp(root, session, platform) {
     const scroll = changed ? 0 : window.scrollY
     shownHash = location.hash
 
+    shownDay = todayISO()
     const broken = session.status === 'corrupt' || session.status === 'newer'
     stage.replaceChildren(broken ? problemScreen() : /** @type {Screen} */ (SCREENS[route.screen])(app, route.params))
     window.scrollTo(0, scroll)
@@ -262,7 +264,11 @@ export function createApp(root, session, platform) {
       // Schon gesperrt: Der Sperrbildschirm steht, er wird nicht neu gezeichnet.
       if (lock.locked) {
         if (!wasLocked) render()
-      } else if (!keep) render()
+      } else if (!keep && todayISO() !== shownDay) {
+        // Nur bei neuem Tag: Dateiauswahl und Teilen-Menü legen die App auch kurz
+        // in den Hintergrund, und Neuzeichnen würde Eingaben verwerfen.
+        render()
+      }
     },
     back() {
       if (lock.locked) platform.leaveApp()

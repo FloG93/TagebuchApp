@@ -453,10 +453,10 @@ pdfFileName(range): string                            // 'tagebuch-2026-12-01-bi
 
 **Dateien:** `docs/pruefliste.md`, `docs/anleitung.md`, `tests/ui/layout.mjs`, App-Symbol, Startbild
 
-- [ ] **Schritt 1:** Symbol und Startbild: abstraktes Mosaik aus den sechs Farben, ohne Bezug zu Zwängen, Therapie oder Gesundheit. Als anpassbares Android-Symbol samt einfarbiger Fassung.
-- [ ] **Schritt 2:** `layout.mjs` öffnet jeden Bildschirm mit Beispieldaten bei 320, 360, 384 und 412 px, jeweils mit 100 % und 150 % Schrift: kein waagerechtes Scrollen, kein abgeschnittener Knopftext, Tippziele ab 44 px. Bei 320 px stehen die Skalen in zwei Reihen. Bildschirmfotos ansehen.
-- [ ] **Schritt 3:** Schutzregeln 1–7 aus dem Entwurf einzeln gegen die fertige App prüfen und in `pruefliste.md` mit Fundstelle abhaken.
-- [ ] **Schritt 4:** `anleitung.md` für die Nutzerin, eine Seite, freundlich: eintragen, ändern, sichern, Handywechsel. Mit dem Satz: „Du musst nichts vollständig ausfüllen. Lücken sind in Ordnung.“
+- [x] **Schritt 1:** Symbol und Startbild: abstraktes Mosaik aus den sechs Farben, ohne Bezug zu Zwängen, Therapie oder Gesundheit. Als anpassbares Android-Symbol samt einfarbiger Fassung.
+- [x] **Schritt 2:** `layout.mjs` öffnet jeden Bildschirm mit Beispieldaten bei 320, 360, 384 und 412 px, jeweils mit 100 % und 150 % Schrift: kein waagerechtes Scrollen, kein abgeschnittener Knopftext, Tippziele ab 44 px. Bei 320 px stehen die Skalen in zwei Reihen. Bildschirmfotos ansehen.
+- [x] **Schritt 3:** Schutzregeln 1–7 aus dem Entwurf einzeln gegen die fertige App prüfen und in `pruefliste.md` mit Fundstelle abhaken.
+- [x] **Schritt 4:** `anleitung.md` für die Nutzerin, eine Seite, freundlich: eintragen, ändern, sichern, Handywechsel. Mit dem Satz: „Du musst nichts vollständig ausfüllen. Lücken sind in Ordnung.“
 - [ ] **Schritt 5:** `npm run check`, `npm run test:ui` und `npm run build` grün. Tag `v0.9.0`.
 
 > **HALT – der Besitzer prüft v0.9.0 auf dem Handy** nach `pruefliste.md`: Update über v0.1.1 behält Daten · Flugmodus · App beim Tippen aus der Übersicht wischen · Sperre mit Fingerabdruck und PIN · App-Übersicht zeigt keinen Inhalt · Erinnerung kommt, auch nach Neustart des Handys · PDF teilen und öffnen · Sicherung auf einem zweiten Gerät einspielen · sehr große Schrift.

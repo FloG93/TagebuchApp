@@ -76,6 +76,20 @@ describe('Sicherung', () => {
     await close()
   })
 
+  it('behält die gewählte Datei, wenn das Handy die App kurz in den Hintergrund legt', async () => {
+    const { page, close } = await app.open({ today: TODAY })
+    await visit(page, '#/einstellungen/sicherung')
+    await page.getByLabel('Sicherungsdatei').setInputFiles({ name: 's.json', mimeType: 'application/json', buffer: Buffer.from(backup) })
+    // Die Dateiauswahl von Android löst „pause“ und „resume“ aus.
+    await page.evaluate(() => {
+      const test = /** @type {any} */ (window).tagebuchTest
+      test.pause()
+      test.resume()
+    })
+    assert.equal(await page.getByLabel('Sicherungsdatei').evaluate((/** @type {any} */ input) => input.files.length), 1)
+    await close()
+  })
+
   it('spielt auch ein, wenn die Daten unlesbar sind', async () => {
     const { page, close } = await app.open({ today: TODAY })
     await page.evaluate(() => localStorage.setItem('tagebuch.tagebuch-a.json', 'kaputt'))

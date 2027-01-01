@@ -123,6 +123,16 @@ describe('Tageseintrag und Kalender', () => {
     await close()
   })
 
+  it('zeigt beim Zurückkehren am nächsten Tag den neuen Tag', async () => {
+    const { page, close } = await app.open({ state: fresh(), today: new Date('2026-12-30T23:59:00+01:00') })
+    await button(page, 'Kalender').click()
+    await page.locator('.calendar').waitFor()
+    await page.clock.fastForward('02:00')
+    await page.evaluate(() => /** @type {any} */ (window).tagebuchTest.resume())
+    assert.equal(await dayCell(page, '2026-12-31').isDisabled(), false)
+    await close()
+  })
+
   it('sperrt künftige Tage und lässt alte ändern', async () => {
     const { page, close } = await app.open({ state: fresh(), today: TODAY })
     await button(page, 'Kalender').click()

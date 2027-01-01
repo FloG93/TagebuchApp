@@ -114,7 +114,7 @@ describe('Erinnerung, Hilfe, Über die App', () => {
     await page.getByText('ersetzt keine Behandlung').waitFor()
     await visit(page, '#/einstellungen/ueber')
     await page.getByText('Deine Einträge bleiben auf diesem Handy.').waitFor()
-    await page.getByText('Version 0.1.0').waitFor()
+    await page.getByText(/^Version /).waitFor()
     await page.getByText('Lizenz: Hanken Grotesk').click()
     await page.getByText('SIL OPEN FONT LICENSE').first().waitFor()
     assert.deepEqual(errors, [])
