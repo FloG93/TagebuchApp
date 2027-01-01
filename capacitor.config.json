@@ -1,0 +1,12 @@
+{
+  "appId": "io.github.flog93.tagebuch",
+  "appName": "Tagebuch",
+  "webDir": "dist",
+  "backgroundColor": "#fffaf2",
+  "plugins": {
+    "SystemBars": { "style": "LIGHT" }
+  },
+  "android": {
+    "backgroundColor": "#fffaf2"
+  }
+}

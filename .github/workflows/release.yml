@@ -1,0 +1,77 @@
+# Baut bei einem Versions-Tag die signierte APK und legt sie als Release ab.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Tag und Version passen zusammen
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME passt nicht zur Version $version in package.json."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Schlüssel bereitlegen
+        env:
+          KEYSTORE: ${{ secrets.TAGEBUCH_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.TAGEBUCH_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$PASSWORD" ]; then
+            echo "::error::Die Secrets fehlen (docs/installation.md)."
+            exit 1
+          fi
+          printf '%s' "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/tagebuch.keystore"
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android-Werkzeug
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "build-tools;37.0.0"
+
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
+      - run: npx cap sync android
+
+      - name: APK bauen
+        working-directory: android
+        env:
+          TAGEBUCH_KEYSTORE: ${{ runner.temp }}/tagebuch.keystore
+          TAGEBUCH_KEYSTORE_PASSWORD: ${{ secrets.TAGEBUCH_KEYSTORE_PASSWORD }}
+        run: ./gradlew assembleRelease
+
+      - name: Signatur prüfen
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs "$apk"
+          cp "$apk" "tagebuch-$VERSION.apk"
+
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "tagebuch-$VERSION.apk" --title "Tagebuch $VERSION" --notes "APK zum Installieren auf Android ab Version 8."
+
+      - name: Schlüssel entfernen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/tagebuch.keystore"
