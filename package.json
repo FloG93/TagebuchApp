@@ -13,7 +13,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "TZ=Europe/Berlin node --test \"tests/*.test.mjs\"",
-    "test:ui": "npm run build && node tests/ui/run.mjs",
+    "test:ui": "npm run build && node --test --test-concurrency=1 \"tests/ui/*.mjs\"",
     "check": "npm run typecheck && npm test"
   },
   "dependencies": {

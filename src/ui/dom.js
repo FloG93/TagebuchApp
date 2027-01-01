@@ -138,12 +138,20 @@ export function openSheet(content, onClose) {
   document.addEventListener('keydown', onKey)
   root.append(scrim, panel)
   if (sheetCount === 1) window.addEventListener('popstate', onSheetBack)
-  history.pushState({ sheet: id }, '')
+  // Liegt noch der Eintrag eines eben geschlossenen Blatts oben, wird er ersetzt.
+  const depth = history.state?.depth ?? 0
+  if (history.state?.sheet && sheets.length === 0) history.replaceState({ sheet: id, depth }, '')
+  else history.pushState({ sheet: id, depth: depth + 1 }, '')
   sheets.push({ id, shut })
   const first = panel.querySelector('input, select, textarea, button')
   if (first instanceof HTMLElement) first.focus()
   lastSheet = { at: performance.now(), close, isOpen: () => open }
   return close
+}
+
+/** Schließt alle Blätter ohne den Verlauf anzufassen – vor einem Seitenwechsel. */
+export function closeSheets() {
+  for (const sheet of [...sheets].reverse()) sheet.shut(true)
 }
 
 /** Offene Blätter, das oberste zuletzt. @type {{ id: string, shut: (viaBack?: boolean) => void }[]} */
@@ -230,6 +238,13 @@ export function toast(text, undo, ms = 8000) {
   toastTimer = setTimeout(() => {
     box.hidden = true
   }, ms)
+}
+
+/** Blendet die Meldung sofort aus. */
+export function hideToast() {
+  const box = document.querySelector('#toast')
+  if (box instanceof HTMLElement) box.hidden = true
+  clearTimeout(toastTimer)
 }
 
 /**

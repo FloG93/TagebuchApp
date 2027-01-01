@@ -1,0 +1,48 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  max-width: 32rem;
+  margin: 0 auto;
+  padding-top: env(safe-area-inset-top);
+}
+.screen > main { flex: 1; padding: 0.5rem 1.15rem 1.25rem; }
+
+/* Gegen durchgereichte Tipps direkt nach einem Seitenwechsel. */
+#app.arriving main,
+#app.arriving .actions { pointer-events: none; }
+
+.head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1.15rem 1.15rem 0.5rem; }
+.head h1 { flex: 1; min-width: 0; }
+
+.foot { position: sticky; bottom: 0; background: var(--ground); z-index: 10; }
+.actions { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.6rem 1.15rem; }
+.tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom));
+  background: var(--card);
+}
+.foot:not(:has(.tabs)) { padding-bottom: env(safe-area-inset-bottom); }
+.tab { flex: 1; min-width: 0; min-height: max(2.75rem, 44px); padding: 0 0.25rem; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.tab[aria-current='page'] { background: var(--soft); color: var(--button); }
+
+.banner { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: calc(0.6rem + env(safe-area-inset-top)) 1rem 0.6rem; background: #ffe79a; font-weight: 700; }
+
+.problem { display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
+
+.bubble { display: flex; align-items: center; border-radius: 999px; background: var(--surface); }
+.bubble-open { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; border: 0; background: none; border-radius: 999px; padding: 1.15rem 0.5rem 1.15rem 1.6rem; overflow-wrap: anywhere; }
+.bubble-name { font-size: 1.25rem; font-weight: 700; }
+.bubble-tagline { color: var(--text); }
+.bubble-more { flex: none; display: grid; place-items: center; width: 2.75rem; min-width: 44px; aspect-ratio: 1; margin-right: 0.75rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / 55%); }
+.bubble-add { min-height: 4rem; border: 2px dashed #8fb0ab; border-radius: 999px; background: none; color: var(--button); font-weight: 700; }
+.invite { padding: 0.5rem 0.25rem; }
+
+.hero { border-radius: 2.5rem; background: var(--surface); padding: 2rem 1.6rem; }
+
+.recent { display: flex; justify-content: space-between; gap: 1rem; width: 100%; min-height: max(2.75rem, 44px); align-items: center; padding: 0; border: 0; background: none; text-align: left; }
+
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(2.75rem, 44px), 1fr)); gap: 0.5rem; }
+.swatch { display: grid; place-items: center; aspect-ratio: 1; border: 3px solid transparent; border-radius: 50%; background: var(--surface); }
+.swatch[aria-checked='true'] { border-color: var(--dot); }

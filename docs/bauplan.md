@@ -273,8 +273,8 @@ $ANDROID_HOME/build-tools/37.0.0/aapt2 dump badging android/app/build/outputs/ap
 
 Routen: `#/zwaenge`, `#/zwaenge/neu`, `#/zwaenge/:id`, `#/zwaenge/:id/bearbeiten`, `#/kalender/:monat?`, `#/tag/:datum`, `#/tag/:datum/:id`, `#/auswertung/zahlen|lichtblicke`, `#/einstellungen/:bereich?`. Unbekanntes und gelöschte IDs führen zu `#/zwaenge`.
 
-- [ ] **Schritt 1:** Farben als CSS-Variablen. Fläche / Punkt: mint `#bfe8df`/`#0f8f7f`, peach `#ffd9b8`/`#d9623f`, lilac `#dcd3f7`/`#7a5fd0`, yellow `#ffe79a`/`#b07d00`, sky `#c9e4fb`/`#2b7fc4`, rose `#fbd3e2`/`#c2477f`. Diese Reihenfolge ist auf Farbfehlsichtigkeit geprüft; neue Zwänge bekommen die erste freie. Grund `#fffaf2`, Text `#23343a`, gedämpft `#566a70`, Knopf `#0b6a5e`. Größen in `rem`, damit die Schriftgröße des Handys wirkt.
-- [ ] **Schritt 2: Ablauf-Test schreiben** (`tests/ui/compulsions.mjs`, gegen `vite preview`, 384 × 800; Playwright über `createRequire(import.meta.url)('playwright')`, nicht als Paket):
+- [x] **Schritt 1:** Farben als CSS-Variablen. Fläche / Punkt: mint `#bfe8df`/`#0f8f7f`, peach `#ffd9b8`/`#d9623f`, lilac `#dcd3f7`/`#7a5fd0`, yellow `#ffe79a`/`#b07d00`, sky `#c9e4fb`/`#2b7fc4`, rose `#fbd3e2`/`#c2477f`. Diese Reihenfolge ist auf Farbfehlsichtigkeit geprüft; neue Zwänge bekommen die erste freie. Grund `#fffaf2`, Text `#23343a`, gedämpft `#566a70`, Knopf `#0b6a5e`. Größen in `rem`, damit die Schriftgröße des Handys wirkt.
+- [x] **Schritt 2: Ablauf-Test schreiben** (`tests/ui/compulsions.mjs`, gegen `vite preview`, 384 × 800; Playwright über `createRequire(import.meta.url)('playwright')`, nicht als Paket):
   1. Leere App zeigt Einladung und „+ Neuer Bereich“.
   2. Drei Zwänge anlegen, den dritten nach oben schieben, neu laden: Reihenfolge bleibt.
   3. Ohne Namen speichern: „Bitte einen Namen eingeben.“, nichts angelegt.
@@ -283,9 +283,9 @@ Routen: `#/zwaenge`, `#/zwaenge/neu`, `#/zwaenge/:id`, `#/zwaenge/:id/bearbeiten
   6. Name mit `<img src=x onerror=…>` erscheint als Text.
   7. Doppeltipp auf „Speichern“ legt nur einen Zwang an.
   8. Zurück-Taste schließt zuerst das Blatt, dann den Bildschirm, zuletzt `platform.leaveApp()`.
-- [ ] **Schritt 3:** Umsetzen nach Bild 1 und 2. `notifyDeleted` merkt sich `session.lastStep()`, blendet die Meldung bei jedem weiteren Commit aus und nimmt nur diesen Schritt zurück. Formular mit „Speichern“; Verlassen mit Änderungen fragt „Änderungen verwerfen?“. Reiterwechsel ersetzt den Verlaufseintrag, damit die Zurück-Taste nicht durch alle Reiter läuft. 600 ms nach einem Bildschirmwechsel werden Tipps ignoriert (`GHOST_MS` aus der Vorlage `js/main.js`).
-- [ ] **Schritt 4:** Startzustände: `corrupt` zeigt „Deine Daten lassen sich gerade nicht lesen. Es wurde nichts überschrieben.“ mit „Sicherung einspielen“ (ab Aufgabe 11) und „Neu beginnen“ (Nachfrage, dann `recover`). `newer` bittet um die neuere App-Version. Speicherfehler: Balken „Nicht gespeichert. Ist der Speicher voll?“ mit „Erneut versuchen“.
-- [ ] **Schritt 5:** `npm run check && npm run test:ui` grün, Bildschirmfotos mit Bild 1 und 2 vergleichen, Commit „Baue Bubbles mit Bearbeiten und Rückgängig“.
+- [x] **Schritt 3:** Umsetzen nach Bild 1 und 2. `notifyDeleted` merkt sich `session.lastStep()`, blendet die Meldung bei jedem weiteren Commit aus und nimmt nur diesen Schritt zurück. Formular mit „Speichern“; Verlassen mit Änderungen fragt „Änderungen verwerfen?“. Reiterwechsel ersetzt den Verlaufseintrag, damit die Zurück-Taste nicht durch alle Reiter läuft. 600 ms nach einem Bildschirmwechsel werden Tipps ignoriert (`GHOST_MS` aus der Vorlage `js/main.js`).
+- [x] **Schritt 4:** Startzustände: `corrupt` zeigt „Deine Daten lassen sich gerade nicht lesen. Es wurde nichts überschrieben.“ mit „Sicherung einspielen“ (ab Aufgabe 11) und „Neu beginnen“ (Nachfrage, dann `recover`). `newer` bittet um die neuere App-Version. Speicherfehler: Balken „Nicht gespeichert. Ist der Speicher voll?“ mit „Erneut versuchen“.
+- [x] **Schritt 5:** `npm run check && npm run test:ui` grün, Bildschirmfotos mit Bild 1 und 2 vergleichen, Commit „Baue Bubbles mit Bearbeiten und Rückgängig“.
 
 ---
 
