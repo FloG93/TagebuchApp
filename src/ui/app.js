@@ -7,6 +7,9 @@ import { createState } from '../core/model.js'
 import { closeSheets, el, hideToast, once, toast } from './dom.js'
 import { HOME, parseRoute } from './router.js'
 import { compulsionScreen } from './screens/compulsion.js'
+import { calendarScreen } from './screens/calendar.js'
+import { dayScreen } from './screens/day.js'
+import { entryScreen } from './screens/entry.js'
 import { compulsionFormScreen } from './screens/compulsion-form.js'
 import { compulsionsScreen } from './screens/compulsions.js'
 import { confirmSheet } from './screens/confirm-sheet.js'
@@ -36,6 +39,9 @@ const SCREENS = {
   compulsions: compulsionsScreen,
   compulsion: compulsionScreen,
   compulsionForm: compulsionFormScreen,
+  calendar: calendarScreen,
+  day: dayScreen,
+  entry: entryScreen,
 }
 
 /** So lange zählen nach einem Seitenwechsel keine Tipps auf die neue Seite. */
@@ -82,6 +88,8 @@ export function createApp(root, session, platform) {
     let route = parseRoute(location.hash)
     const { id } = route.params
     if (id !== undefined && !session.state.compulsions.some((c) => c.id === id)) route = { screen: 'compulsions', params: {} }
+    // Künftige Tage sind gesperrt.
+    if (route.params.date !== undefined && route.params.date > todayISO()) route = { screen: 'compulsions', params: {} }
     const screen = SCREENS[route.screen]
     if (!screen || (route.screen === 'compulsions' && location.hash !== HOME)) {
       history.replaceState({ depth: depth() }, '', HOME)

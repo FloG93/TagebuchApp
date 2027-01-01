@@ -1,14 +1,11 @@
 /** Eine geöffnete Bubble. */
 import { formatDay } from '../../core/dates.js'
-import { formatTimes } from '../../core/format.js'
 import { entriesOf } from '../../core/model.js'
 import { compact, el } from '../dom.js'
 import { iconButton } from '../header.js'
 import { foot, nav } from '../nav.js'
+import { countText } from './day-entries.js'
 import { helperSheet } from './helper-sheet.js'
-
-/** Anzahl eines Eintrags als Text. @param {number | null} count */
-export const countText = (count) => (count === null ? '–' : count === 0 ? 'kein Zwang' : formatTimes(count))
 
 /** @param {import('../app.js').App} app @param {import('../router.js').Params} params */
 export function compulsionScreen(app, { id }) {

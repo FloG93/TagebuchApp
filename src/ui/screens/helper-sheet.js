@@ -5,8 +5,9 @@ import { el, field, once, openSheet, textInput } from '../dom.js'
 /**
  * @param {import('../app.js').App} app
  * @param {(id: string) => void} onAdded
+ * @param {import('../../core/session.js').CommitOptions} [step] Schritt, zu dem das Anlegen gehört
  */
-export function helperSheet(app, onAdded) {
+export function helperSheet(app, onAdded, step) {
   let name = ''
   /** @type {() => void} */
   let close = () => {}
@@ -18,7 +19,7 @@ export function helperSheet(app, onAdded) {
       const next = addHelper(app.session.state, name)
       const id = /** @type {string} */ (next.helpers.at(-1)?.id)
       close()
-      await app.session.commit(next, { label: `Hilfe „${name.trim()}“ angelegt` })
+      await app.session.commit(next, step ?? { label: `Hilfe „${name.trim()}“ angelegt` })
       onAdded(id)
       return true
     } catch (e) {

@@ -298,7 +298,7 @@ Routen: `#/zwaenge`, `#/zwaenge/neu`, `#/zwaenge/:id`, `#/zwaenge/:id/bearbeiten
 **Nutzt:** `monthGrid, formatDay, setEntry, stepCount, parseCount, Session.commit({ group })`.
 **Liefert:** `ratingRow({ label, tenIs, low, high, value, onChange(value|null) }): HTMLElement`.
 
-- [ ] **Schritt 1: Ablauf-Test schreiben:**
+- [x] **Schritt 1: Ablauf-Test schreiben:**
   1. „Heute eintragen“ → Zwang wählen → + zweimal, Leidensdruck 5, „Fertig“: Kalender zeigt den Punkt, der Tipp auf den Tag „Kontrollieren: 2-mal“.
   2. Nochmaliger Tipp auf die 5 leert den Wert. Alles geleert: kein Punkt, kein Eintrag.
   3. „Kein Zwang an diesem Tag“ setzt 0 und lässt Leidensdruck stehen; Kalender zeigt den Ring und den Text „kein Zwang“.
@@ -308,9 +308,9 @@ Routen: `#/zwaenge`, `#/zwaenge/neu`, `#/zwaenge/:id`, `#/zwaenge/:id/bearbeiten
   7. Morgiger Tag ist nicht antippbar, ein Tag vor zwei Jahren ist änderbar.
   8. Ein Eintrag mit sechs Änderungen ist **ein** Schritt beim Zurücknehmen.
   9. „Eintrag löschen“ gibt es nur bei vorhandenem Eintrag; danach bringt „Rückgängig“ ihn vollständig zurück.
-- [ ] **Schritt 2:** Umsetzen nach Bild 3 und 4. Eintrag-Commits mit `group: 'entry:<datum>:<id>'`, `endGroup()` beim Verlassen. Notiz 400 ms verzögert speichern, bei `pause`, Verlust des Fokus und Verlassen sofort, danach `session.flush()`. Skalenenden: Leidensdruck „kaum/sehr stark“, Standhalten „gar nicht/sehr gut“, eigene gute „wenig/viel“, eigene belastende „kaum/sehr stark“. Bei `resume` Datum neu bestimmen und zeichnen, außer im offenen Eintrag.
-- [ ] **Schritt 3:** Kalender-Punkte: nicht archivierte Zwänge in ihrer Reihenfolge, höchstens drei, dann „+“. `aria-label` je Tag nennt Datum und Inhalt. Leere Tage ohne jede Kennzeichnung.
-- [ ] **Schritt 4:** Grün, Bildvergleich, Commit „Baue Kalender und Tageseintrag“.
+- [x] **Schritt 2:** Umsetzen nach Bild 3 und 4. Eintrag-Commits mit `group: 'entry:<datum>:<id>'`, `endGroup()` beim Verlassen. Notiz 400 ms verzögert speichern, bei `pause`, Verlust des Fokus und Verlassen sofort, danach `session.flush()`. Skalenenden: Leidensdruck „kaum/sehr stark“, Standhalten „gar nicht/sehr gut“, eigene gute „wenig/viel“, eigene belastende „kaum/sehr stark“. Bei `resume` Datum neu bestimmen und zeichnen, außer im offenen Eintrag.
+- [x] **Schritt 3:** Kalender-Punkte: nicht archivierte Zwänge in ihrer Reihenfolge, höchstens drei, dann „+“. `aria-label` je Tag nennt Datum und Inhalt. Leere Tage ohne jede Kennzeichnung.
+- [x] **Schritt 4:** Grün, Bildvergleich, Commit „Baue Kalender und Tageseintrag“.
 
 ### Aufgabe 7: Eigene Skalen und Hilfen
 
