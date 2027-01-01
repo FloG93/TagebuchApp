@@ -137,7 +137,7 @@ formatNumber(5.47) → '5,5'; formatTimes(1) → '1-mal'
 // formatNumber rundet kaufmännisch: 3.15 → '3,2'. toFixed(1) ergäbe '3,1', deshalb Math.round((x + 1e-9) * 10) / 10
 ```
 
-- [ ] **Schritt 1:** Beispieldaten `decemberState()` bauen. Zwang `k` „Kontrollieren“ mit `[Tag, Anzahl, distress, resist]`:
+- [x] **Schritt 1:** Beispieldaten `decemberState()` bauen. Zwang `k` „Kontrollieren“ mit `[Tag, Anzahl, distress, resist]`:
 
 ```js
 [[1,6,8,3],[2,5,7,3],[4,6,8,2],[5,4,7,4],[7,5,7,4],[8,4,6,5],[9,3,6,5],[11,5,7,4],[12,3,5,6],[14,4,6,5],
@@ -146,7 +146,7 @@ formatNumber(5.47) → '5,5'; formatTimes(1) → '1-mal'
 
   Hilfe `h1` „Kurz abwarten“ am 15., 18., 21., 22., 24., 26., 28., 30.; `h2` „Atmen“ am 5. und 8. Zweiter Zwang `o` „Ordnen“ mit Anzahl 1 am 2. und 19.
 
-- [ ] **Schritt 2: Tests schreiben.** Mindestens:
+- [x] **Schritt 2: Tests schreiben.** Mindestens:
 
 ```js
 // model
@@ -171,8 +171,8 @@ assert.deepEqual(rangeOf('month:2027-01', '2027-01-10'), { from: '2027-01-01', t
 assert.deepEqual(rangeOf('30', '2026-12-30'), { from: '2026-12-01', to: '2026-12-30' })
 ```
 
-- [ ] **Schritt 3:** `TZ=Europe/Berlin npm test` → rot. Umsetzen. `ModelError`-Texte sind für die Anzeige gedacht: „Bitte einen Namen eingeben.“, „„Anspannung“ gibt es schon. Ausgeschaltete Skalen findest du in den Einstellungen.“, „Mehr als 8 Skalen auf einmal wären zu viel. Schalte zuerst eine andere aus.“, „Was eine 10 bedeutet, lässt sich nicht mehr ändern, weil es schon Werte gibt.“
-- [ ] **Schritt 4:** Tests grün. `npm test` setzt `TZ=Europe/Berlin` dauerhaft. Commit „Ergänze Datenmodell und Kalendertage“.
+- [x] **Schritt 3:** `TZ=Europe/Berlin npm test` → rot. Umsetzen. `ModelError`-Texte sind für die Anzeige gedacht: „Bitte einen Namen eingeben.“, „„Anspannung“ gibt es schon. Ausgeschaltete Skalen findest du in den Einstellungen.“, „Mehr als 8 Skalen auf einmal wären zu viel. Schalte zuerst eine andere aus.“, „Was eine 10 bedeutet, lässt sich nicht mehr ändern, weil es schon Werte gibt.“
+- [x] **Schritt 4:** Tests grün. `npm test` setzt `TZ=Europe/Berlin` dauerhaft. Commit „Ergänze Datenmodell und Kalendertage“.
 
 ### Aufgabe 3: Ablage und Rückgängig
 
