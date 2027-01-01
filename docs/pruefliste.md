@@ -1,6 +1,6 @@
 # Prüfliste
 
-Stand: Version 0.9.0. „Fundstelle“ nennt, wo die Regel eingehalten oder geprüft wird.
+Stand: Version 1.0.0 (0.9.0 lief auf dem Handy des Besitzers; die Punkte unten sind noch einzeln abzuhaken). „Fundstelle“ nennt, wo die Regel eingehalten oder geprüft wird.
 
 ## Schutzregeln
 
