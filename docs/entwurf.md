@@ -160,8 +160,8 @@ Noto Sans) lassen sich übernehmen. Kotlin/Flutter hieße alles neu schreiben.
 
 ## 9. Technik (Festlegungen für den Bau)
 
-- **Eigenes, privates Repository** `FloG93/TagebuchApp`, da `Privat-Projekte` öffentlich ist und keinen
-  Build erlaubt.
+- **Eigenes Repository** `FloG93/TagebuchApp`, da `Privat-Projekte` keinen Build erlaubt. Auf Wunsch des
+  Besitzers vorerst öffentlich.
 - JavaScript-Module mit JSDoc-Typen (`strict`), kein UI-Framework, gebündelt mit Vite.
   Kommentare deutsch, Bezeichner englisch.
 - Geprüfte Stände (1.1.2027): Capacitor 9.2.1, Node ≥ 24, JDK 21, Gradle 9.8.2, Android-Plugin
@@ -199,7 +199,8 @@ bricht die Skala in zwei Reihen um.
 ## 10. APK und Verteilung
 
 - GitHub Actions baut und signiert bei einem Versions-Tag die APK und legt sie als Release
-  ins private Repository. Herunterladen kann sie nur der Besitzer, er gibt die Datei weiter.
+  ins Repository. Der Besitzer gibt die Datei weiter. Solange das Repository öffentlich ist, kann jeder
+  die APK laden; Einträge enthält sie nicht.
 - **Signaturschlüssel:** einmal vom Besitzer erzeugt, in den GitHub-Secrets und
   zusätzlich in seinem Passwortmanager. Geht er verloren, ist kein Update über die
   installierte App mehr möglich. Nie ins Repository.
