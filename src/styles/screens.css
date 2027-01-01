@@ -24,16 +24,16 @@
   background: var(--card);
 }
 .foot:not(:has(.tabs)) { padding-bottom: env(safe-area-inset-bottom); }
-.tab { flex: 1; min-width: 0; min-height: max(2.75rem, 44px); padding: 0 0.25rem; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+.tab { flex: 1; min-width: 0; min-height: max(2.75rem, 44px); padding: 0 0.25rem; border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: min(0.9rem, 4.6vw); font-weight: 700; }
 .tab[aria-current='page'] { background: var(--soft); color: var(--button); }
 
 .banner { position: sticky; top: 0; z-index: 15; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: calc(0.6rem + env(safe-area-inset-top)) 1rem 0.6rem; background: #ffe79a; font-weight: 700; }
 
 .problem { display: flex; flex-direction: column; gap: 1rem; justify-content: center; }
 
-.bubble { display: flex; align-items: center; border-radius: 999px; background: var(--surface); }
+.bubble { display: flex; align-items: center; border-radius: 2.75rem; background: var(--surface); }
 .bubble-open { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; border: 0; background: none; border-radius: 999px; padding: 1.15rem 0.5rem 1.15rem 1.6rem; overflow-wrap: anywhere; }
-.bubble-name { font-size: 1.25rem; font-weight: 700; }
+.bubble-name { font-size: max(1rem, min(1.25rem, 6.2vw)); font-weight: 700; hyphens: auto; }
 .bubble-tagline { color: var(--text); }
 .bubble-more { flex: none; display: grid; place-items: center; width: 2.75rem; min-width: 44px; aspect-ratio: 1; margin-right: 0.75rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / 55%); }
 .bubble-add { min-height: 4rem; border: 2px dashed #8fb0ab; border-radius: 999px; background: none; color: var(--button); font-weight: 700; }
@@ -81,8 +81,8 @@
 .counter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .counter h2 { margin: 0; }
 .counter-controls { display: flex; align-items: center; gap: 0.25rem; }
-.step { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border: 0; border-radius: 50%; background: var(--soft); color: var(--button); }
-.count-value { min-width: 3.5rem; min-height: max(3.5rem, 44px); border: 0; background: none; font-size: 1.8rem; font-weight: 700; }
+.step { flex: none; display: grid; place-items: center; width: min(3.5rem, 18vw); height: min(3.5rem, 18vw); border: 0; border-radius: 50%; background: var(--soft); color: var(--button); }
+.count-value { min-width: min(3.5rem, 15vw); min-height: max(3.5rem, 44px); border: 0; background: none; font-size: 1.8rem; font-weight: 700; }
 
 .rating { container-type: inline-size; }
 .rating-values { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.25rem; }
@@ -106,7 +106,7 @@
 .choice strong { display: inline-flex; align-items: center; gap: 0.35rem; }
 
 .segments { flex: 1; min-width: 0; display: flex; padding: 0.25rem; border-radius: 999px; background: #ede9df; }
-.segment { flex: 1; min-width: 0; min-height: max(2.75rem, 44px); padding: 0 0.25rem; border: 0; border-radius: 999px; background: none; font-weight: 700; color: var(--muted); }
+.segment { flex: 1; min-width: 0; min-height: max(2.75rem, 44px); padding: 0 0.25rem; border: 0; border-radius: 999px; background: none; font-weight: 700; font-size: min(1rem, 4.6vw); color: var(--muted); }
 .segment[aria-current='page'] { background: var(--card); color: var(--button); }
 .pill { display: flex; max-width: 100%; min-width: 0; }
 .pill select { min-width: 0; max-width: 100%; min-height: max(2.75rem, 44px); border: 0; border-radius: 999px; background: var(--sand); font-weight: 700; padding: 0 0.9rem; }
@@ -136,6 +136,6 @@ legend { float: left; width: 100%; font-weight: 700; }
 .notice { border-radius: 1rem; background: #ffe79a; padding: 0.75rem 1rem; font-weight: 700; }
 
 .phone { display: flex; flex-direction: column; min-height: max(3.75rem, 60px); justify-content: center; padding: 0.6rem 1.25rem; border-radius: var(--radius); background: var(--card); color: var(--button); text-decoration: none; }
-.phone strong { font-size: 1.3rem; }
+.phone strong { font-size: max(1rem, min(1.3rem, 6.5vw)); }
 .phone span { color: var(--muted); }
 .license { white-space: pre-wrap; font-size: 0.8rem; color: var(--muted); }

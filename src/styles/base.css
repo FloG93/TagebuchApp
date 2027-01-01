@@ -9,10 +9,12 @@ body {
   line-height: 1.4;
   color: var(--text);
   overflow-wrap: anywhere;
+  hyphens: auto;
   -webkit-tap-highlight-color: transparent;
 }
 
-h1 { font-size: 1.6rem; line-height: 1.15; margin: 0; }
+/* Überschriften wachsen mit der Schriftgröße nur, solange Wörter noch in eine Zeile passen. */
+h1 { font-size: min(1.6rem, 8vw); line-height: 1.15; margin: 0; hyphens: auto; }
 h2 { font-size: 1.05rem; margin: 0 0 0.5rem; }
 p { margin: 0; }
 [hidden] { display: none !important; }
@@ -31,6 +33,7 @@ input[type='text'], input[type='password'], input[type='date'], input[type='time
   background: var(--card);
 }
 textarea { resize: vertical; }
+input[type='file'] { width: 100%; min-height: max(2.75rem, 44px); padding: 0.6rem 0; }
 
 .field { display: flex; flex-direction: column; gap: 0.4rem; }
 .field-label { font-weight: 700; }
