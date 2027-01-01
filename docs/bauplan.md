@@ -14,7 +14,7 @@
 
 ## Regeln für alle Aufgaben
 
-- Repository `FloG93/TagebuchApp`, gearbeitet wird auf `main`. Es wurde **öffentlich** angelegt: Alles hier kann jeder lesen. Keine echten Patientendaten, keine Namen, auch nicht in Tests, Commits oder Bildern.
+- Repository `FloG93/TagebuchApp`, gearbeitet wird auf `main`. Es muss **privat** sein. Vor Aufgabe 1 prüfen: `gh api repos/FloG93/TagebuchApp --jq .private` ergibt `true`. Sonst anhalten und den Besitzer bitten, es umzustellen (Settings → General → Danger Zone → Change visibility). Keine echten Patientendaten, keine Namen, auch nicht in Tests, Commits oder Bildern.
 - Versionen exakt, ohne `^`: `@capacitor/core|android|cli` 9.2.1, `filesystem` 9.0.0, `share` 9.0.3, `app` 9.0.3, `local-notifications` 9.0.1, `privacy-screen` 3.0.1, `@aparajita/capacitor-biometric-auth` 11.0.0, `jspdf` 4.2.1, `vite` 8.4.6, `typescript` 5.9.3. Keine weiteren Pakete.
 - Node ≥ 24, JDK 21, minSdk 26, compile/targetSdk 37.
 - Paketname `io.github.flog93.mosaik`, App-Name `Mosaik`. Beides vor Aufgabe 4 vom Besitzer bestätigen lassen; danach unveränderlich.
@@ -256,7 +256,7 @@ $ANDROID_HOME/build-tools/37.0.0/aapt2 dump badging android/app/build/outputs/ap
 ```
 
   Erwartet: `io.github.flog93.mosaik`; weder `INTERNET` noch `SCHEDULE_EXACT_ALARM`. Antwortet Maven Central mit 429, Googles Spiegel `https://maven-central.storage-download.googleapis.com/maven2/` über ein Init-Skript nutzen, nicht im Repository.
-- [ ] **Schritt 9:** `docs/installation.md` für den Besitzer: Repository auf privat stellen (Settings → General → Danger Zone → Change visibility), Secrets anlegen, Schlüssel erzeugen und **im Passwortmanager sichern**, Artefakt löschen; kostenloses Google-Konto „limited distribution“ einrichten (Google-Konto mit Bestätigung in zwei Schritten, Zahlungsprofil, Kontakt-E-Mail; kein Ausweis), Paketname und Fingerabdruck registrieren, ihr Gerät per Link oder QR-Code einladen; APK laden und installieren. Abläufe vorher auf der offiziellen Seite nachlesen: `developer.android.com/developer-verification/guides/limited-distribution`.
+- [ ] **Schritt 9:** `docs/installation.md` für den Besitzer: Secrets anlegen, Schlüssel erzeugen und **im Passwortmanager sichern**, Artefakt löschen; kostenloses Google-Konto „limited distribution“ einrichten (Google-Konto mit Bestätigung in zwei Schritten, Zahlungsprofil, Kontakt-E-Mail; kein Ausweis), Paketname und Fingerabdruck registrieren, ihr Gerät per Link oder QR-Code einladen; APK laden und installieren. Abläufe vorher auf der offiziellen Seite nachlesen: `developer.android.com/developer-verification/guides/limited-distribution`.
 - [ ] **Schritt 10:** Commit „Ergänze Android-Projekt und Release-Ablauf“, Tags `v0.1.0` und danach `v0.1.1`.
 
 > **HALT – der Besitzer prüft auf einem echten Handy.** v0.1.0 installieren, zählen, App beenden, öffnen (Zahl bleibt), v0.1.1 darüber installieren (Zahl bleibt), Flugmodus. Startet die App nicht oder bleibt leer, zuerst `INTERNET` wieder zulassen, dann die CSP prüfen. Muss `INTERNET` bleiben, das in `docs/entwurf.md` Abschnitt 7 vermerken. Erst nach einem „läuft“ weiter.
